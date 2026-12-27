@@ -218,6 +218,10 @@
 
       <label for="inLogo">Logo di tengah (opsional, PNG/JPG)</label>
       <input type="file" id="inLogo" accept="image/*">
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button type="button" id="removeLogo" class="hidden">Hapus logo</button>
+        <button type="button" id="recropLogo" class="hidden">✂️ Atur ulang potongan</button>
+      </div>
       <div class="row">
         <div>
           <label for="inLogoSize">Ukuran logo: <span id="logoSizeLabel">22</span>%</label>
@@ -302,6 +306,34 @@
     <p class="note" id="dlStatus"></p>
     <p class="note" id="saveNote">💡 Logo di tengah memakai koreksi error level H. SVG/EPS/PDF mengikuti ukuran fisik (cm/inch + DPI) untuk cetak; EPS memakai warna solid tanpa logo. Bentuk hati/bintang tetap terbaca selama kontras cukup — selalu tes pindai sebelum dicetak ya.</p>
   </section>
+  <div id="cropModal" class="modalOverlay hidden" role="dialog" aria-modal="true" aria-label="Potong gambar logo">
+    <div class="modalCard">
+      <h3>✂️ Potong Gambar Logo</h3>
+      <p class="note" style="margin:0 0 10px">Geser gambarnya untuk memilih bagian yang dipakai, lalu atur zoom-nya. Bagian di luar bingkai akan dibuang, jadi gambar panjang tidak dipaksa jadi petak.</p>
+      <canvas id="cropCanvas" width="320" height="320"></canvas>
+      <div class="cropShapeRow">
+        <button type="button" id="cropSquare" class="active">⬜ Petak</button>
+        <button type="button" id="cropCircle">⚪ Bulat</button>
+        <button type="button" id="cropFit">🖼️ Utuh + kosong</button>
+      </div>
+      <div id="cropPadRow" class="hidden" style="margin:8px 0">
+        <label style="text-align:left">Warna ruang kosong
+          <select id="cropPadColor">
+            <option value="transparent">Transparan</option>
+            <option value="#ffffff">Putih</option>
+            <option value="#000000">Hitam</option>
+          </select>
+        </label>
+      </div>
+      <label style="text-align:left">Zoom
+        <input type="range" id="cropZoom" min="100" max="300" value="100">
+      </label>
+      <div class="modalBtns">
+        <button type="button" id="cropCancel">Batal</button>
+        <button type="button" id="cropApply">Pakai logo ini</button>
+      </div>
+    </div>
+  </div>
 </main>
 <footer>Dibuat oleh Hendric Simarmata · Berjalan sepenuhnya di browser, data tidak dikirim ke server.</footer>
 </div>
@@ -982,14 +1014,151 @@
   document.querySelectorAll("input,select,textarea").forEach(function(el){
     el.addEventListener("input",render); el.addEventListener("change",render);
   });
+  // ----- crop logo: petak / bulat, geser + zoom -----
+  var crop={img:null,shape:"square",zoom:1,ox:0,oy:0,drag:null};
+  var CROP_G=20, CROP_S=280;
+  function cropImgW(){ return crop.img.naturalWidth||crop.img.width; }
+  function cropImgH(){ return crop.img.naturalHeight||crop.img.height; }
+  function cropScale(){ return CROP_S/Math.min(cropImgW(),cropImgH()); }
+  function cropClamp(){
+    var k=cropScale()*crop.zoom;
+    crop.ox=Math.min(CROP_G,Math.max(CROP_G+CROP_S-cropImgW()*k,crop.ox));
+    crop.oy=Math.min(CROP_G,Math.max(CROP_G+CROP_S-cropImgH()*k,crop.oy));
+  }
+  function drawCrop(){
+    if(!crop.img) return;
+    var c=$("cropCanvas").getContext("2d");
+    if(crop.shape==="fit"){
+      c.clearRect(0,0,320,320);
+      c.fillStyle="#0b1220"; c.fillRect(0,0,320,320);
+      var pad=$("cropPadColor").value;
+      if(pad!=="transparent"){ c.fillStyle=pad; c.fillRect(CROP_G,CROP_G,CROP_S,CROP_S); }
+      else{
+        // pola kotak-kotak tanda transparan
+        for(var yy=0;yy<14;yy++)for(var xx=0;xx<14;xx++){
+          c.fillStyle=(xx+yy)%2?"#334155":"#1e293b";
+          c.fillRect(CROP_G+xx*20,CROP_G+yy*20,20,20);
+        }
+      }
+      var fk=CROP_S/Math.max(cropImgW(),cropImgH());
+      c.drawImage(crop.img,160-cropImgW()*fk/2,160-cropImgH()*fk/2,cropImgW()*fk,cropImgH()*fk);
+      c.beginPath(); c.rect(CROP_G,CROP_G,CROP_S,CROP_S);
+      c.strokeStyle="#38bdf8"; c.lineWidth=2; c.stroke();
+      return;
+    }
+    var k=cropScale()*crop.zoom;
+    c.clearRect(0,0,320,320);
+    c.fillStyle="#0b1220"; c.fillRect(0,0,320,320);
+    c.drawImage(crop.img,crop.ox,crop.oy,cropImgW()*k,cropImgH()*k);
+    c.beginPath();
+    c.rect(0,0,320,320);
+    if(crop.shape==="circle") c.arc(160,160,CROP_S/2,0,Math.PI*2,true);
+    else c.rect(CROP_G,CROP_G,CROP_S,CROP_S);
+    c.fillStyle="rgba(2,6,16,0.68)";
+    c.fill("evenodd");
+    c.beginPath();
+    if(crop.shape==="circle") c.arc(160,160,CROP_S/2,0,Math.PI*2);
+    else c.rect(CROP_G,CROP_G,CROP_S,CROP_S);
+    c.strokeStyle="#38bdf8"; c.lineWidth=2; c.stroke();
+  }
+  function openCrop(img){
+    crop.img=img; crop.zoom=1; $("cropZoom").value=100;
+    var k=cropScale();
+    crop.ox=160-cropImgW()*k/2;
+    crop.oy=160-cropImgH()*k/2;
+    cropClamp();
+    $("cropModal").classList.remove("hidden");
+    drawCrop();
+  }
+  function closeCrop(){ $("cropModal").classList.add("hidden"); crop.img=null; crop.drag=null; }
+  function setCropShape(shape){
+    crop.shape=shape;
+    $("cropSquare").classList.toggle("active",shape==="square");
+    $("cropCircle").classList.toggle("active",shape==="circle");
+    $("cropFit").classList.toggle("active",shape==="fit");
+    $("cropPadRow").classList.toggle("hidden",shape!=="fit");
+    $("cropZoom").disabled=(shape==="fit");
+    drawCrop();
+  }
+  $("cropSquare").addEventListener("click",function(){ setCropShape("square"); });
+  $("cropCircle").addEventListener("click",function(){ setCropShape("circle"); });
+  $("cropFit").addEventListener("click",function(){ setCropShape("fit"); });
+  $("cropPadColor").addEventListener("change",drawCrop);
+  $("cropZoom").addEventListener("input",function(){
+    if(!crop.img) return;
+    var oldK=cropScale()*crop.zoom;
+    crop.zoom=(+this.value)/100;
+    var newK=cropScale()*crop.zoom;
+    crop.ox=160-(160-crop.ox)*newK/oldK;
+    crop.oy=160-(160-crop.oy)*newK/oldK;
+    cropClamp(); drawCrop();
+  });
+  (function(){
+    var cv=$("cropCanvas");
+    function pos(e){
+      var r=cv.getBoundingClientRect();
+      return {x:(e.clientX-r.left)*320/r.width, y:(e.clientY-r.top)*320/r.height};
+    }
+    cv.addEventListener("pointerdown",function(e){
+      if(!crop.img||crop.shape==="fit") return;
+      var p=pos(e); crop.drag={x:p.x,y:p.y,ox:crop.ox,oy:crop.oy};
+      if(cv.setPointerCapture) cv.setPointerCapture(e.pointerId);
+    });
+    cv.addEventListener("pointermove",function(e){
+      if(!crop.drag) return;
+      var p=pos(e);
+      crop.ox=crop.drag.ox+(p.x-crop.drag.x);
+      crop.oy=crop.drag.oy+(p.y-crop.drag.y);
+      cropClamp(); drawCrop();
+    });
+    function end(){ crop.drag=null; }
+    cv.addEventListener("pointerup",end);
+    cv.addEventListener("pointercancel",end);
+  })();
+  $("cropCancel").addEventListener("click",function(){ closeCrop(); $("inLogo").value=""; });
+  $("cropApply").addEventListener("click",function(){
+    if(!crop.img){ closeCrop(); return; }
+    var out=document.createElement("canvas"); out.width=512; out.height=512;
+    var oc=out.getContext("2d");
+    if(crop.shape==="fit"){
+      var pad=$("cropPadColor").value;
+      if(pad!=="transparent"){ oc.fillStyle=pad; oc.fillRect(0,0,512,512); }
+      var fk=512/Math.max(cropImgW(),cropImgH());
+      oc.drawImage(crop.img,256-cropImgW()*fk/2,256-cropImgH()*fk/2,cropImgW()*fk,cropImgH()*fk);
+    }else{
+      var k=cropScale()*crop.zoom;
+      var sx=(CROP_G-crop.ox)/k, sy=(CROP_G-crop.oy)/k, ss=CROP_S/k;
+      if(crop.shape==="circle"){
+        oc.beginPath(); oc.arc(256,256,256,0,Math.PI*2); oc.clip();
+      }
+      oc.drawImage(crop.img,sx,sy,ss,ss,0,0,512,512);
+    }
+    var data=out.toDataURL("image/png");
+    var img=new Image();
+    img.onload=function(){
+      state.logoDataUrl=data; state.logoImg=img;
+      $("removeLogo").classList.remove("hidden");
+      $("recropLogo").classList.remove("hidden");
+      closeCrop(); render(); saveDraft();
+    };
+    img.src=data;
+  });
+  $("removeLogo").addEventListener("click",function(){
+    state.logoImg=null; state.logoDataUrl=null; $("inLogo").value="";
+    $("removeLogo").classList.add("hidden");
+    $("recropLogo").classList.add("hidden");
+    render(); saveDraft();
+  });
+  $("recropLogo").addEventListener("click",function(){
+    if(state.logoImg) openCrop(state.logoImg);
+  });
   $("inLogo").addEventListener("change",function(){
     var f=$("inLogo").files[0];
-    if(!f){ state.logoImg=null; state.logoDataUrl=null; render(); return; }
+    if(!f) return;
     var reader=new FileReader();
     reader.onload=function(){
-      state.logoDataUrl=reader.result;
       var img=new Image();
-      img.onload=function(){ state.logoImg=img; render(); };
+      img.onload=function(){ openCrop(img); };
       img.src=reader.result;
     };
     reader.readAsDataURL(f);
@@ -1459,6 +1628,8 @@
       pickerRefreshers.forEach(function(fn){ fn(); });
       if(d.logoDataUrl){
         state.logoDataUrl=d.logoDataUrl;
+        $("removeLogo").classList.remove("hidden");
+        $("recropLogo").classList.remove("hidden");
         var img=new Image();
         img.onload=function(){ state.logoImg=img; render(); };
         img.src=d.logoDataUrl;
