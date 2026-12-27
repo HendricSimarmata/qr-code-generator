@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR Code Generator — Hendric</title>
+<meta name="description" content="Buat QR code persegi untuk link, teks, WhatsApp, telepon, Google Maps, WiFi, email, dan sosial media. Logo di tengah, bentuk unik, bingkai, animasi, masa berlaku. Unduh JPG, PNG, SVG, EPS, PDF, GIF.">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<style>
+  :root{--bg:#0f1220;--card:#1a1e33;--line:#2b3050;--text:#eef0ff;--muted:#9aa3c7;--accent:#4f7cff;--accent2:#8a5cff;--warn:#ffb454}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(1000px 600px at 80% -10%,#2a2f5e,var(--bg));color:var(--text);min-height:100vh}
+  header{padding:28px 20px 8px;text-align:center}
+  header h1{margin:0;font-size:clamp(24px,4vw,36px)}
+  header p{color:var(--muted);margin:8px 0 0}
+  main{max-width:1120px;margin:20px auto 40px;padding:0 16px;display:grid;grid-template-columns:1fr 390px;gap:20px;align-items:start}
+  @media(max-width:880px){main{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:20px}
+  .card h2{margin:0 0 4px;font-size:17px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+  .tabs button{background:#12162b;color:var(--muted);border:1px solid var(--line);padding:9px 14px;border-radius:999px;cursor:pointer;font-size:14px}
+  .tabs button.active{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+  label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}
+  input[type=text],input[type=url],input[type=tel],input[type=email],input[type=password],input[type=number],input[type=datetime-local],textarea,select{width:100%;background:#12162b;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 12px;font-size:15px}
+  textarea{min-height:80px;resize:vertical}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+  @media(max-width:560px){.row,.row3{grid-template-columns:1fr}}
+  .phoneRow{display:grid;grid-template-columns:150px 1fr;gap:10px}
+  .socialRow{display:flex;align-items:stretch;position:relative}
+  .socialLogoBtn{display:flex;align-items:center;gap:5px;background:#0d1022;border:1px solid var(--line);border-right:none;border-radius:10px 0 0 10px;padding:0 12px;cursor:pointer;color:var(--muted)}
+  .socialLogoBtn img{width:24px;height:24px;display:block}
+  .socialLogoBtn .caret{font-size:11px}
+  .socialRow input{border-radius:0 10px 10px 0}
+  .socialMenu{position:absolute;top:calc(100% + 6px);left:0;z-index:30;background:#12162b;border:1px solid var(--line);border-radius:12px;padding:6px;min-width:210px;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+  .socialMenu button{display:flex;align-items:center;gap:11px;width:100%;background:none;border:none;color:var(--text);padding:9px 10px;border-radius:9px;cursor:pointer;font-size:14.5px;text-align:left}
+  .socialMenu button:hover,.socialMenu button.active{background:#1e2447}
+  .socialMenu img{width:22px;height:22px;display:block}
+  .picker{position:relative}
+  .pickerBtn{width:100%;display:flex;align-items:center;gap:10px;background:#12162b;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:7px 12px;cursor:pointer;font-size:14.5px;text-align:left}
+  .pickerBtn svg{width:34px;height:34px;border-radius:7px;flex:none;background:#fff}
+  .pickerBtn .caret{margin-left:auto;color:var(--muted);font-size:11px}
+  .pickerMenu{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:40;background:#12162b;border:1px solid var(--line);border-radius:12px;padding:8px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+  .pickerMenu button{background:#0d1022;border:1px solid var(--line);border-radius:10px;padding:8px 4px;cursor:pointer;color:var(--muted);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:6px;line-height:1.25}
+  .pickerMenu button svg{width:44px;height:44px;border-radius:8px;background:#fff}
+  .pickerMenu button:hover{border-color:var(--accent);color:var(--text)}
+  .pickerMenu button.active{border-color:var(--accent);color:var(--text);background:#1e2447}
+  input[type=color]{width:100%;height:42px;border:1px solid var(--line);border-radius:10px;background:#12162b;padding:4px;cursor:pointer}
+  input[type=range]{width:100%}
+  input[type=file]{width:100%;color:var(--muted);font-size:14px}
+  .check{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text);margin-top:14px}
+  .check input{width:18px;height:18px}
+  .preview{text-align:center;position:sticky;top:16px}
+  #qrCanvas{max-width:100%;height:auto;background:#fff;border-radius:14px}
+  .btn{display:inline-block;width:100%;margin-top:10px;padding:12px;border:none;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;color:#fff;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+  .btn.secondary{background:#12162b;border:1px solid var(--line);color:var(--text)}
+  .btnGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btnGrid .btn{margin-top:10px}
+  .presetRow{display:flex;gap:8px;margin-top:10px}
+  .presetRow button{flex:1;background:#12162b;color:var(--muted);border:1px solid var(--line);padding:8px;border-radius:10px;cursor:pointer;font-size:13px}
+  .note{font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:14px;text-align:left}
+  .warn{color:var(--warn)}
+  .payload{word-break:break-all;font-size:12px;color:var(--muted);background:#12162b;border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:12px;text-align:left;max-height:90px;overflow:auto}
+  .hidden{display:none!important}
+  #redirectBox{max-width:520px;margin:12vh auto;text-align:center;padding:0 16px}
+  #redirectBox .card{padding:36px 24px}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 28px}
+</style>
+</head>
+<body>
+
+<div id="redirectBox" class="hidden">
+  <div class="card">
+    <h1 id="redirectTitle">QR Code</h1>
+    <p id="redirectMsg" style="color:var(--muted);white-space:pre-wrap;word-break:break-word"></p>
+    <a id="redirectBtn" class="btn hidden" style="text-decoration:none" href="#">Lanjutkan</a>
+  </div>
+</div>
+
+<div id="app">
+<header>
+  <h1>🔳 QR Code Generator</h1>
+  <p>Versi persegi/petak — logo di tengah, bentuk unik, bingkai, animasi — tanpa disimpan di server</p>
+</header>
+
+<main>
+  <div>
+    <section class="card">
+      <h2>1 · Jenis QR Code</h2>
+      <div class="tabs" id="typeTabs">
+        <button data-type="link" class="active">🔗 Link</button>
+        <button data-type="text">📝 Teks</button>
+        <button data-type="whatsapp">💬 WhatsApp</button>
+        <button data-type="phone">📱 Telepon</button>
+        <button data-type="maps">📍 Google Maps</button>
+        <button data-type="wifi">📶 WiFi</button>
+        <button data-type="email">✉️ Email</button>
+        <button data-type="social">🌐 Sosial Media</button>
+      </div>
+
+      <div id="field-link">
+        <label for="inLink">URL tujuan</label>
+        <input type="url" id="inLink" placeholder="https://contoh.com" value="https://hendricsimarmata.github.io/qr-code-generator/">
+      </div>
+
+      <div id="field-text" class="hidden">
+        <label for="inText">Isi teks</label>
+        <textarea id="inText" placeholder="Tulis teks apa saja…">Halo dari Hendric! 💙</textarea>
+      </div>
+
+      <div id="field-whatsapp" class="hidden">
+        <label>Nomor WhatsApp</label>
+        <div class="phoneRow">
+          <select id="inWaCountry" aria-label="Kode negara WhatsApp"></select>
+          <input type="tel" id="inWaNumber" placeholder="81234567890">
+        </div>
+        <label for="inWaText">Pesan awal (opsional)</label>
+        <input type="text" id="inWaText" placeholder="Halo, saya mau bertanya…">
+      </div>
+
+      <div id="field-phone" class="hidden">
+        <label>Nomor telepon / mobile</label>
+        <div class="phoneRow">
+          <select id="inPhoneCountry" aria-label="Kode negara telepon"></select>
+          <input type="tel" id="inPhoneNumber" placeholder="81234567890">
+        </div>
+        <p class="note">Pilih bendera negara, lalu tulis nomornya tanpa angka 0 di depan. QR-nya akan membuka aplikasi telepon.</p>
+      </div>
+
+      <div id="field-maps" class="hidden">
+        <label for="inMaps">Nama tempat, alamat, koordinat, atau link Google Maps</label>
+        <input type="text" id="inMaps" placeholder="cth: HKBP Perawang, atau 0.6333,101.5667, atau tempel link Maps">
+      </div>
+
+      <div id="field-wifi" class="hidden">
+        <div class="row">
+          <div>
+            <label for="inWifiSsid">Nama WiFi (SSID)</label>
+            <input type="text" id="inWifiSsid" placeholder="Nama jaringan">
+          </div>
+          <div>
+            <label for="inWifiPass">Password</label>
+            <input type="text" id="inWifiPass" placeholder="Password WiFi">
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="inWifiEnc">Keamanan</label>
+            <select id="inWifiEnc">
+              <option value="WPA" selected>WPA / WPA2 / WPA3</option>
+              <option value="WEP">WEP</option>
+              <option value="nopass">Tanpa password</option>
+            </select>
+          </div>
+          <div>
+            <label class="check" style="margin-top:38px"><input type="checkbox" id="inWifiHidden"> Jaringan tersembunyi (hidden SSID)</label>
+          </div>
+        </div>
+      </div>
+
+      <div id="field-email" class="hidden">
+        <label for="inEmailAddr">Alamat email</label>
+        <input type="email" id="inEmailAddr" placeholder="nama@email.com">
+        <label for="inEmailSubject">Subjek (opsional)</label>
+        <input type="text" id="inEmailSubject" placeholder="Subjek email">
+        <label for="inEmailBody">Isi pesan (opsional)</label>
+        <textarea id="inEmailBody" placeholder="Isi pesan…"></textarea>
+      </div>
+
+      <div id="field-social" class="hidden">
+        <label for="inSocialUser">Username / kode pengguna</label>
+        <div class="socialRow">
+          <button type="button" class="socialLogoBtn" id="socialLogoBtn" aria-haspopup="listbox" aria-expanded="false" title="Pilih platform">
+            <img id="socialLogoImg" alt="">
+            <span class="caret">▾</span>
+          </button>
+          <input type="text" id="inSocialUser" placeholder="masukkan username (cth. username.kamu)">
+          <div class="socialMenu hidden" id="socialMenu" role="listbox"></div>
+        </div>
+        <p class="note">Klik logo di kiri untuk ganti platform — tinggal isi username-nya saja, alamat depannya sudah kami sediakan. Kalau kamu tempel link profil lengkap juga bisa, nanti kami ambil username-nya.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2 · Desain QR</h2>
+      <div class="row3">
+        <div>
+          <label>Bentuk body (modul)</label>
+          <div class="picker" id="pickerShape"></div>
+        </div>
+        <div>
+          <label>Eye frame (bingkai mata)</label>
+          <div class="picker" id="pickerEyeFrame"></div>
+        </div>
+        <div>
+          <label>Eye ball (bola mata)</label>
+          <div class="picker" id="pickerEyeBall"></div>
+        </div>
+      </div>
+
+      <div class="row3">
+        <div>
+          <label for="inColor">Warna QR</label>
+          <input type="color" id="inColor" value="#1b1e3a">
+        </div>
+        <div>
+          <label for="inColor2">Warna gradasi (kedua)</label>
+          <input type="color" id="inColor2" value="#6a3df0">
+        </div>
+        <div>
+          <label for="inBg">Warna latar</label>
+          <input type="color" id="inBg" value="#ffffff">
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" id="inGradient" checked> Pakai gradasi warna</label>
+      <p class="note warn hidden" id="contrastWarn">⚠️ Kontras warna QR dan latar terlalu rendah — QR mungkin sulit dipindai. Gelapkan warna QR atau terangkan latarnya ya.</p>
+
+      <label for="inLogo">Logo di tengah (opsional, PNG/JPG)</label>
+      <input type="file" id="inLogo" accept="image/*">
+      <div class="row">
+        <div>
+          <label for="inLogoSize">Ukuran logo: <span id="logoSizeLabel">22</span>%</label>
+          <input type="range" id="inLogoSize" min="12" max="30" step="1" value="22">
+        </div>
+        <div>
+          <label class="check" style="margin-top:38px"><input type="checkbox" id="inLogoBg" checked> Latar di belakang logo</label>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3 · Bingkai &amp; Animasi</h2>
+      <div class="row">
+        <div>
+          <label>Bingkai QR code</label>
+          <div class="picker" id="pickerFrame"></div>
+        </div>
+        <div>
+          <label for="inFrameColor">Warna bingkai</label>
+          <input type="color" id="inFrameColor" value="#1b1e3a">
+        </div>
+      </div>
+      <div id="frameTextWrap" class="hidden">
+        <label for="inFrameText">Teks badge</label>
+        <input type="text" id="inFrameText" value="SCAN ME" maxlength="24">
+      </div>
+
+      <label>Animasi QR code</label>
+      <div class="picker" id="pickerAnim"></div>
+      <p class="note">Animasi tampil langsung di pratinjau (bukan video) dan bisa diunduh sebagai <b>GIF</b> atau <b>SVG animasi</b> — dua-duanya gambar bergerak, bukan file video. Untuk cetak, pakai versi statis (PNG/SVG/EPS/PDF) supaya paling mudah dipindai.</p>
+    </section>
+
+    <section class="card">
+      <h2>4 · Penyimpanan</h2>
+      <p class="note" style="font-size:14px;margin-top:8px">🔒 Hasil generate <b>tidak disimpan di server</b> — data dan logo yang kamu masukkan tidak dikirim ke mana pun. Harap <b>unduh hasilmu sebelum halaman ditutup</b>, karena setelah itu hasil generate-nya tidak bisa diambil lagi dari kami.</p>
+      <p class="note">Sebagai pengaman, draf pengaturanmu tersimpan otomatis <b>di browser ini saja</b> supaya refresh tidak menghilangkan pekerjaanmu — kecuali password WiFi, yang sengaja tidak kami simpan. Draf lokal ini tidak terkirim ke server dan bisa kamu hapus kapan saja.</p>
+      <p class="note" id="draftStatus"></p>
+      <button class="btn secondary" id="btnClearDraft" style="width:auto;padding:10px 18px">🗑️ Hapus draf lokal &amp; mulai baru</button>
+    </section>
+  </div>
+
+  <section class="card preview">
+    <canvas id="qrCanvas" width="640" height="640"></canvas>
+    <div class="payload" id="payloadBox"></div>
+    <button class="btn secondary" id="btnCopy">📋 Salin isi QR</button>
+
+    <label for="inSizeValue" style="text-align:left">Ukuran unduhan</label>
+    <div class="row3">
+      <input type="number" id="inSizeValue" value="1024" min="1" step="any" aria-label="Nilai ukuran">
+      <select id="inSizeUnit" aria-label="Satuan ukuran">
+        <option value="px" selected>px</option>
+        <option value="cm">cm</option>
+        <option value="mm">mm</option>
+        <option value="inch">inch</option>
+      </select>
+      <select id="inDpi" aria-label="DPI">
+        <option value="72">72 DPI</option>
+        <option value="150">150 DPI</option>
+        <option value="300" selected>300 DPI</option>
+        <option value="600">600 DPI</option>
+      </select>
+    </div>
+    <div class="presetRow">
+      <button data-preset="512">512 px</button>
+      <button data-preset="1024">1024 px</button>
+      <button data-preset="2048">2048 px</button>
+      <button data-preset="4096">4096 px</button>
+    </div>
+    <p class="note" id="sizeInfo"></p>
+
+    <h2 style="text-align:left;margin-top:18px">Save As</h2>
+    <div class="btnGrid">
+      <button class="btn" id="btnPng">⬇️ PNG</button>
+      <button class="btn" id="btnJpg">⬇️ JPG</button>
+      <button class="btn secondary" id="btnSvg">⬇️ SVG</button>
+      <button class="btn secondary" id="btnEps">⬇️ EPS</button>
+      <button class="btn secondary" id="btnPdf">⬇️ PDF</button>
+      <button class="btn secondary hidden" id="btnGif">⬇️ GIF animasi</button>
+      <button class="btn secondary hidden" id="btnSvgAnim">⬇️ SVG animasi</button>
+    </div>
+    <p class="note" id="dlStatus"></p>
+    <p class="note" id="saveNote">💡 Logo di tengah memakai koreksi error level H. SVG/EPS/PDF mengikuti ukuran fisik (cm/inch + DPI) untuk cetak; EPS memakai warna solid tanpa logo. Bentuk hati/bintang tetap terbaca selama kontras cukup — selalu tes pindai sebelum dicetak ya.</p>
+  </section>
+</main>
+<footer>Dibuat oleh Hendric Simarmata · Berjalan sepenuhnya di browser, data tidak dikirim ke server.</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  if(window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.roundRect){
+    CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){
+      r=Math.min(r,w/2,h/2);
+      this.moveTo(x+r,y); this.arcTo(x+w,y,x+w,y+h,r); this.arcTo(x+w,y+h,x,y+h,r);
+      this.arcTo(x,y+h,x,y,r); this.arcTo(x,y,x+w,y,r); this.closePath(); return this;
+    };
+  }
+  function b64urlDecode(s){ s=s.replace(/-/g,"+").replace(/_/g,"/"); while(s.length%4)s+="="; return decodeURIComponent(escape(atob(s))); }
+  function b64urlEncode(s){ return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); }
+
+  // ---------- Redirect / expiry landing ----------
+  if(location.hash.indexOf("#r=")===0){
+    document.getElementById("app").classList.add("hidden");
+    var box=document.getElementById("redirectBox"); box.classList.remove("hidden");
+    var title=document.getElementById("redirectTitle"), msg=document.getElementById("redirectMsg"), btn=document.getElementById("redirectBtn");
+    try{
+      var data=JSON.parse(b64urlDecode(location.hash.slice(3)));
+      if(data.exp && Date.now()>data.exp){
+        title.textContent="⏳ QR Code Kedaluwarsa";
+        msg.textContent="Maaf, QR code ini sudah melewati masa berlakunya ("+new Date(data.exp).toLocaleString("id-ID")+"). Silakan minta QR code baru ke pemiliknya.";
+      }else if(/^https?:\/\//i.test(data.u)){
+        title.textContent="🔗 Mengalihkan…";
+        msg.textContent="Kamu akan diteruskan ke: "+data.u;
+        btn.href=data.u; btn.classList.remove("hidden");
+        setTimeout(function(){ location.href=data.u; },900);
+      }else{
+        title.textContent="QR Code";
+        msg.textContent=data.u+(data.exp?"\n\n(berlaku sampai "+new Date(data.exp).toLocaleString("id-ID")+")":"");
+        if(/^(tel:|mailto:|sms:)/i.test(data.u)){ btn.href=data.u; btn.textContent="Buka"; btn.classList.remove("hidden"); }
+      }
+    }catch(e){
+      title.textContent="QR Code tidak valid";
+      msg.textContent="Tautan QR ini rusak atau tidak dikenali.";
+    }
+    return;
+  }
+
+  // ---------- Data ----------
+  var COUNTRIES=[
+    ["ID","🇮🇩","62","Indonesia"],["MY","🇲🇾","60","Malaysia"],["SG","🇸🇬","65","Singapura"],
+    ["TH","🇹🇭","66","Thailand"],["PH","🇵🇭","63","Filipina"],["VN","🇻🇳","84","Vietnam"],
+    ["BN","🇧🇳","673","Brunei"],["US","🇺🇸","1","Amerika Serikat"],["GB","🇬🇧","44","Inggris"],
+    ["AU","🇦🇺","61","Australia"],["JP","🇯🇵","81","Jepang"],["KR","🇰🇷","82","Korea Selatan"],
+    ["CN","🇨🇳","86","Tiongkok"],["IN","🇮🇳","91","India"],["SA","🇸🇦","966","Arab Saudi"],
+    ["AE","🇦🇪","971","Uni Emirat Arab"],["NL","🇳🇱","31","Belanda"],["DE","🇩🇪","49","Jerman"],
+    ["FR","🇫🇷","33","Prancis"],["BR","🇧🇷","55","Brasil"]
+  ];
+  // [id, nama, prefix URL, slug logo Simple Icons, warna logo, placeholder]
+  var SOCIALS=[
+    ["facebook","Facebook","https://www.facebook.com/","facebook","1877F2","masukkan username (cth. username.kamu)"],
+    ["instagram","Instagram","https://www.instagram.com/","instagram","E4405F","masukkan username (cth. @usernamekamu)"],
+    ["tiktok","TikTok","https://www.tiktok.com/@","tiktok","FFFFFF","masukkan username (cth. @usernamekamu)"],
+    ["x","X (Twitter)","https://x.com/","x","FFFFFF","masukkan username (cth. @usernamekamu)"],
+    ["youtube","YouTube","https://www.youtube.com/@","youtube","FF0000","masukkan username (cth. @channelkamu)"],
+    ["telegram","Telegram","https://t.me/","telegram","26A5E4","masukkan username (cth. @usernamekamu)"],
+    ["linkedin","LinkedIn","https://www.linkedin.com/in/","linkedin","0A66C2","masukkan username (cth. usernamekamu)"],
+    ["github","GitHub","https://github.com/","github","FFFFFF","masukkan username (cth. UsernameKamu)"],
+    ["threads","Threads","https://www.threads.net/@","threads","FFFFFF","masukkan username (cth. @usernamekamu)"]
+  ];
+  function socialLogoUrl(s){
+    // LinkedIn sudah dihapus dari Simple Icons, jadi logonya disematkan langsung.
+    if(s[0]==="linkedin"){
+      var d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z";
+      return "data:image/svg+xml;utf8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#0A66C2" d="'+d+'"/></svg>');
+    }
+    return "https://cdn.simpleicons.org/"+s[3]+"/"+s[4];
+  }
+  var TYPES=["link","text","whatsapp","phone","maps","wifi","email","social"];
+
+  var state={type:"link",socialPlatform:"facebook",shape:"rounded",eyeFrame:"rounded",eyeBall:"rounded",frame:"none",anim:"none",logoImg:null,logoDataUrl:null,payloadText:""};
+  var $=function(id){return document.getElementById(id);};
+  var canvas=$("qrCanvas"), ctx=canvas.getContext("2d");
+
+  COUNTRIES.forEach(function(c){
+    ["inWaCountry","inPhoneCountry"].forEach(function(id){
+      var o=document.createElement("option");
+      o.value=c[2]; o.textContent=c[1]+" +"+c[2]+" "+c[3];
+      $(id).appendChild(o);
+    });
+  });
+  SOCIALS.forEach(function(s){
+    var b=document.createElement("button");
+    b.type="button"; b.setAttribute("role","option"); b.dataset.platform=s[0];
+    b.innerHTML='<img alt="" src="'+socialLogoUrl(s)+'"><span>'+s[1]+"</span>";
+    b.addEventListener("click",function(){
+      state.socialPlatform=s[0];
+      $("socialMenu").classList.add("hidden");
+      $("socialLogoBtn").setAttribute("aria-expanded","false");
+      render();
+      $("inSocialUser").focus();
+    });
+    $("socialMenu").appendChild(b);
+  });
+  $("socialLogoBtn").addEventListener("click",function(e){
+    e.stopPropagation();
+    var menu=$("socialMenu"), open=menu.classList.contains("hidden");
+    menu.classList.toggle("hidden",!open);
+    $("socialLogoBtn").setAttribute("aria-expanded",open?"true":"false");
+  });
+  document.addEventListener("click",function(e){
+    if(!$("socialMenu").contains(e.target)){
+      $("socialMenu").classList.add("hidden");
+      $("socialLogoBtn").setAttribute("aria-expanded","false");
+    }
+  });
+
+  // ---------- Visual pickers: contoh bentuk di dropdown desain & bingkai ----------
+  var DARK="#1b1e3a";
+  function previewBody(shape){
+    var pat=[[1,0,1],[0,1,1],[1,1,0]], out='<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#ffffff"/>';
+    for(var y=0;y<3;y++)for(var x=0;x<3;x++)
+      if(pat[y][x]) out+=svgShapeBox(6+x*17,6+y*17,16,shape,DARK);
+    return out+"</svg>";
+  }
+  function previewEyeFrame(style){
+    return '<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#ffffff"/>'+
+      svgEyeLayer(8,8,44,style,DARK)+svgEyeLayer(16,16,28,style,"#ffffff")+
+      svgShapeBox(23,23,14,"rounded",DARK)+"</svg>";
+  }
+  function previewEyeBall(style){
+    return '<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#ffffff"/>'+
+      svgEyeLayer(8,8,44,"rounded",DARK)+svgEyeLayer(16,16,28,"rounded","#ffffff")+
+      svgShapeBox(18,18,24,style,DARK)+"</svg>";
+  }
+  function miniQr(x,y,s,fill){
+    fill=fill||DARK;
+    var pat=["1110101","1011100","1110010","0101010","1010111","0011001","1110101"];
+    var cell=s/7, out="";
+    for(var j=0;j<7;j++)for(var i=0;i<7;i++)
+      if(pat[j][i]==="1") out+='<rect x="'+(x+i*cell).toFixed(1)+'" y="'+(y+j*cell).toFixed(1)+'" width="'+cell.toFixed(1)+'" height="'+cell.toFixed(1)+'" fill="'+fill+'"/>';
+    [[x,y],[x+4*cell,y],[x,y+4*cell]].forEach(function(p){
+      out+='<rect x="'+p[0].toFixed(1)+'" y="'+p[1].toFixed(1)+'" width="'+(3*cell).toFixed(1)+'" height="'+(3*cell).toFixed(1)+'" fill="'+fill+'"/>';
+      out+='<rect x="'+(p[0]+0.6*cell).toFixed(1)+'" y="'+(p[1]+0.6*cell).toFixed(1)+'" width="'+(1.8*cell).toFixed(1)+'" height="'+(1.8*cell).toFixed(1)+'" fill="#ffffff"/>';
+      out+='<rect x="'+(p[0]+1.1*cell).toFixed(1)+'" y="'+(p[1]+1.1*cell).toFixed(1)+'" width="'+(0.8*cell).toFixed(1)+'" height="'+(0.8*cell).toFixed(1)+'" fill="'+fill+'"/>';
+    });
+    return out;
+  }
+  function previewFrame(frame){
+    var out='<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#ffffff"/>';
+    if(frame==="none") out+=miniQr(5,5,50);
+    else if(frame==="border") out+='<rect x="4" y="4" width="52" height="52" rx="8" fill="none" stroke="'+DARK+'" stroke-width="3"/>'+miniQr(14,14,32);
+    else if(frame==="double") out+='<rect x="3" y="3" width="54" height="54" rx="8" fill="none" stroke="'+DARK+'" stroke-width="2.4"/><rect x="8" y="8" width="44" height="44" rx="6" fill="none" stroke="'+DARK+'" stroke-width="1.4"/>'+miniQr(16,16,28);
+    else if(frame==="corners"){
+      [[5,5,1,1],[55,5,-1,1],[5,55,1,-1],[55,55,-1,-1]].forEach(function(k){
+        out+='<path d="M'+(k[0]+k[2]*13)+' '+k[1]+' L'+k[0]+' '+k[1]+' L'+k[0]+' '+(k[1]+k[3]*13)+'" fill="none" stroke="'+DARK+'" stroke-width="3.4" stroke-linecap="round"/>';
+      });
+      out+=miniQr(14,14,32);
+    }
+    else if(frame==="badge"){
+      out+=miniQr(15,6,30);
+      out+='<rect x="4" y="42" width="52" height="14" fill="'+DARK+'"/>';
+      out+='<text x="30" y="52.5" font-family="sans-serif" font-size="8.5" font-weight="700" fill="#ffffff" text-anchor="middle">SCAN</text>';
+      out+='<rect x="4" y="4" width="52" height="52" rx="8" fill="none" stroke="'+DARK+'" stroke-width="2.6"/>';
+    }
+    return out+"</svg>";
+  }
+  var pickerMenus=[], pickerRefreshers=[];
+  function buildPicker(containerId,key,options,preview,cols){
+    var box=$(containerId);
+    var btn=document.createElement("button");
+    btn.type="button"; btn.className="pickerBtn"; btn.setAttribute("aria-haspopup","listbox"); btn.setAttribute("aria-expanded","false");
+    var menu=document.createElement("div");
+    menu.className="pickerMenu hidden"; menu.setAttribute("role","listbox");
+    if(cols) menu.style.gridTemplateColumns="repeat("+cols+",1fr)";
+    function refresh(){
+      var cur=options.filter(function(o){return o[0]===state[key];})[0];
+      btn.innerHTML=preview(cur[0])+"<span>"+cur[1]+'</span><span class="caret">▾</span>';
+      Array.prototype.forEach.call(menu.children,function(b){
+        b.classList.toggle("active",b.dataset.value===state[key]);
+      });
+    }
+    options.forEach(function(o){
+      var b=document.createElement("button");
+      b.type="button"; b.dataset.value=o[0]; b.setAttribute("role","option");
+      b.innerHTML=preview(o[0])+"<span>"+o[1]+"</span>";
+      b.addEventListener("click",function(){
+        state[key]=o[0];
+        menu.classList.add("hidden");
+        btn.setAttribute("aria-expanded","false");
+        refresh(); render();
+      });
+      menu.appendChild(b);
+    });
+    btn.addEventListener("click",function(e){
+      if(e&&e.stopPropagation)e.stopPropagation();
+      var open=menu.classList.contains("hidden");
+      pickerMenus.forEach(function(m){ m.classList.add("hidden"); });
+      menu.classList.toggle("hidden",!open);
+      btn.setAttribute("aria-expanded",open?"true":"false");
+    });
+    box.appendChild(btn); box.appendChild(menu);
+    pickerMenus.push(menu);
+    pickerRefreshers.push(refresh);
+    refresh();
+  }
+  buildPicker("pickerShape","shape",[
+    ["square","Kotak klasik"],["rounded","Kotak membulat"],["dots","Titik / lingkaran"],
+    ["diamond","Belah ketupat"],["heart","Hati"],["star","Bintang"]
+  ],previewBody);
+  buildPicker("pickerEyeFrame","eyeFrame",[
+    ["square","Kotak"],["rounded","Membulat"],["circle","Lingkaran"],["diamond","Belah ketupat"]
+  ],previewEyeFrame);
+  buildPicker("pickerEyeBall","eyeBall",[
+    ["square","Kotak"],["rounded","Membulat"],["dots","Lingkaran"],
+    ["diamond","Belah ketupat"],["heart","Hati"],["star","Bintang"]
+  ],previewEyeBall);
+  buildPicker("pickerFrame","frame",[
+    ["none","Tanpa bingkai"],["border","Garis tepi"],["double","Garis ganda"],
+    ["corners","Sudut saja"],["badge","Badge + teks"]
+  ],previewFrame);
+  var previewUid=0;
+  function previewAnim(anim){
+    var id="pv"+(++previewUid);
+    var out='<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#ffffff"/>';
+    if(anim==="gradient"){
+      out+='<defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1">'+
+        '<stop offset="0" stop-color="#1b1e3a"/><stop offset="1" stop-color="#8a5cff"/>'+
+        '<animate attributeName="x1" values="0;1;0" dur="2.4s" repeatCount="indefinite"/>'+
+        '<animate attributeName="y1" values="0;1;0" dur="2.4s" repeatCount="indefinite"/>'+
+        '<animate attributeName="x2" values="1;0;1" dur="2.4s" repeatCount="indefinite"/>'+
+        '<animate attributeName="y2" values="1;0;1" dur="2.4s" repeatCount="indefinite"/>'+
+        "</linearGradient></defs>"+miniQr(5,5,50,"url(#"+id+")");
+    }else if(anim==="pulse"){
+      out+='<g transform="translate(30 30)"><g>'+
+        '<animateTransform attributeName="transform" type="scale" values="1;0.9;1" dur="1.6s" repeatCount="indefinite"/>'+
+        '<g transform="translate(-30 -30)">'+miniQr(5,5,50)+"</g></g></g>";
+    }else if(anim==="shine"){
+      out+='<defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1">'+
+        '<stop offset="0" stop-color="#ffffff" stop-opacity="0"/>'+
+        '<stop offset="0.5" stop-color="#ffffff" stop-opacity="0.55"/>'+
+        '<stop offset="1" stop-color="#ffffff" stop-opacity="0"/>'+
+        "</linearGradient></defs>"+miniQr(5,5,50)+
+        '<rect x="-50" y="0" width="50" height="60" fill="url(#'+id+')">'+
+        '<animate attributeName="x" values="-50;60" dur="2.4s" repeatCount="indefinite"/></rect>';
+    }else{
+      out+=miniQr(5,5,50);
+    }
+    return out+"</svg>";
+  }
+  buildPicker("pickerAnim","anim",[
+    ["none","Tidak bergerak"],["gradient","Gradasi bergerak"],
+    ["pulse","Denyut halus"],["shine","Kilau menyapu"]
+  ],previewAnim,2);
+  document.addEventListener("click",function(e){
+    pickerMenus.forEach(function(m){
+      var box=m.parentNode;
+      if(box&&!box.contains(e.target)) m.classList.add("hidden");
+    });
+  });
+
+  document.querySelectorAll("#typeTabs button").forEach(function(b){
+    b.addEventListener("click",function(){
+      document.querySelectorAll("#typeTabs button").forEach(function(x){x.classList.remove("active");});
+      b.classList.add("active"); state.type=b.dataset.type;
+      TYPES.forEach(function(t){ $("field-"+t).classList.toggle("hidden",t!==state.type); });
+      render();
+    });
+  });
+  document.querySelectorAll(".presetRow button").forEach(function(b){
+    b.addEventListener("click",function(){
+      $("inSizeUnit").value="px"; $("inSizeValue").value=b.dataset.preset; render();
+    });
+  });
+
+  // ---------- Payload ----------
+  function cleanNumber(v){ return v.replace(/[^0-9]/g,"").replace(/^0+/,""); }
+  function wifiEscape(s){ return s.replace(/([\\;,:"])/g,"\\$1"); }
+  function destination(){
+    var t=state.type;
+    if(t==="link"){
+      var u=$("inLink").value.trim();
+      if(u && !/^https?:\/\//i.test(u)) u="https://"+u;
+      return u;
+    }
+    if(t==="text") return $("inText").value;
+    if(t==="whatsapp"){
+      var num=cleanNumber($("inWaNumber").value);
+      if(!num) return "";
+      var txt=$("inWaText").value.trim();
+      return "https://wa.me/"+$("inWaCountry").value+num+(txt?"?text="+encodeURIComponent(txt):"");
+    }
+    if(t==="phone"){
+      var pnum=cleanNumber($("inPhoneNumber").value);
+      return pnum ? "tel:+"+$("inPhoneCountry").value+pnum : "";
+    }
+    if(t==="maps"){
+      var m=$("inMaps").value.trim();
+      if(!m) return "";
+      if(/^https?:\/\//i.test(m)) return m;
+      if(/^-?\d+(\.\d+)?\s*,\s*-?\d+(\.\d+)?$/.test(m)) return "https://www.google.com/maps?q="+m.replace(/\s+/g,"");
+      return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(m);
+    }
+    if(t==="wifi"){
+      var ssid=$("inWifiSsid").value;
+      if(!ssid) return "";
+      var enc=$("inWifiEnc").value;
+      var s="WIFI:T:"+enc+";S:"+wifiEscape(ssid)+";";
+      if(enc!=="nopass") s+="P:"+wifiEscape($("inWifiPass").value)+";";
+      if($("inWifiHidden").checked) s+="H:true;";
+      return s+";";
+    }
+    if(t==="email"){
+      var addr=$("inEmailAddr").value.trim();
+      if(!addr) return "";
+      var q=[];
+      if($("inEmailSubject").value.trim()) q.push("subject="+encodeURIComponent($("inEmailSubject").value.trim()));
+      if($("inEmailBody").value.trim()) q.push("body="+encodeURIComponent($("inEmailBody").value.trim()));
+      return "mailto:"+addr+(q.length?"?"+q.join("&"):"");
+    }
+    if(t==="social"){
+      var plat=SOCIALS.filter(function(s){return s[0]===state.socialPlatform;})[0];
+      var user=$("inSocialUser").value.trim();
+      if(!user) return "";
+      if(/:\/\//.test(user)){
+        try{ user=new URL(user).pathname.split("/").filter(Boolean).pop()||""; }catch(e){}
+      }
+      user=user.replace(/^@+/,"").replace(/\s+/g,"").replace(/\/+$/,"");
+      return user ? plat[2]+user : "";
+    }
+    return "";
+  }
+  function payload(){ return destination(); }
+
+  // ---------- Geometry ----------
+  function layoutFor(size){
+    var frame=state.frame;
+    if(frame==="badge"){
+      var inset=size*0.02, band=size*0.15;
+      var qrSize=size-inset*2-band-size*0.03;
+      return {frame:frame,inset:inset,band:band,qrSize:qrSize,qrX:(size-qrSize)/2,qrY:inset+size*0.015,bandY:size-inset-band};
+    }
+    var margin=frame==="none"?0:size*0.045;
+    return {frame:frame,inset:margin*0.45,band:0,qrSize:size-margin*2,qrX:margin,qrY:margin,bandY:0};
+  }
+  function isEye(x,y,n){ return (x<7&&y<7)||(x>=n-7&&y<7)||(x<7&&y>=n-7); }
+  function heartPathCanvas(c,x,y,s){
+    c.moveTo(x+s/2,y+s*0.92);
+    c.bezierCurveTo(x-s*0.08,y+s*0.55,x+s*0.06,y+s*0.08,x+s*0.30,y+s*0.10);
+    c.bezierCurveTo(x+s*0.44,y+s*0.12,x+s/2,y+s*0.24,x+s/2,y+s*0.32);
+    c.bezierCurveTo(x+s/2,y+s*0.24,x+s*0.56,y+s*0.12,x+s*0.70,y+s*0.10);
+    c.bezierCurveTo(x+s*0.94,y+s*0.08,x+s*1.08,y+s*0.55,x+s/2,y+s*0.92);
+    c.closePath();
+  }
+  function starPoints(cx,cy,rO,rI){
+    var pts=[];
+    for(var i=0;i<10;i++){
+      var ang=-Math.PI/2+i*Math.PI/5, rad=(i%2===0?rO:rI);
+      pts.push([cx+Math.cos(ang)*rad,cy+Math.sin(ang)*rad]);
+    }
+    return pts;
+  }
+  function drawShapeBox(c,x,y,s,shape){
+    var cx=x+s/2, cy=y+s/2;
+    c.beginPath();
+    if(shape==="dots"){ c.arc(cx,cy,s*0.42,0,Math.PI*2); }
+    else if(shape==="diamond"){ c.moveTo(cx,y+s*0.03); c.lineTo(x+s*0.97,cy); c.lineTo(cx,y+s*0.97); c.lineTo(x+s*0.03,cy); c.closePath(); }
+    else if(shape==="rounded"){ c.roundRect(x+s*0.03,y+s*0.03,s*0.94,s*0.94,s*0.32); }
+    else if(shape==="heart"){ heartPathCanvas(c,x+s*0.04,y+s*0.04,s*0.92); }
+    else if(shape==="star"){
+      starPoints(cx,cy,s*0.48,s*0.21).forEach(function(p,i){ if(i===0)c.moveTo(p[0],p[1]); else c.lineTo(p[0],p[1]); });
+      c.closePath();
+    }
+    else { c.rect(x,y,s,s); }
+    c.fill();
+  }
+  function eyeLayerPath(c,x,y,w,style){
+    c.beginPath();
+    if(style==="circle") c.arc(x+w/2,y+w/2,w/2,0,Math.PI*2);
+    else if(style==="diamond"){ c.moveTo(x+w/2,y); c.lineTo(x+w,y+w/2); c.lineTo(x+w/2,y+w); c.lineTo(x,y+w/2); c.closePath(); }
+    else if(style==="rounded") c.roundRect(x,y,w,w,w*0.28);
+    else c.rect(x,y,w,w);
+  }
+  function buildQR(text){ var qr=qrcode(0,"H"); qr.addData(text); qr.make(); return qr; }
+
+  function paint(c,size,text,phase){
+    phase=phase||0;
+    var L=layoutFor(size), bg=$("inBg").value, frameColor=$("inFrameColor").value;
+    c.fillStyle=bg; c.fillRect(0,0,size,size);
+
+    // frame (behind QR)
+    if(L.frame==="badge"){
+      c.save();
+      c.beginPath(); c.roundRect(L.inset,L.inset,size-L.inset*2,size-L.inset*2,size*0.045); c.clip();
+      c.fillStyle=frameColor; c.fillRect(L.inset,L.bandY,size-L.inset*2,L.band);
+      c.restore();
+    }
+    var qr=buildQR(text), n=qr.getModuleCount(), quiet=4;
+    var cell=L.qrSize/(n+quiet*2);
+    var fg=$("inColor").value, fill=fg;
+    if($("inGradient").checked){
+      var g;
+      if(state.anim==="gradient"){
+        var ang=phase*Math.PI*2, cx=L.qrX+L.qrSize/2, cy=L.qrY+L.qrSize/2, r=L.qrSize*0.72;
+        g=c.createLinearGradient(cx-Math.cos(ang)*r,cy-Math.sin(ang)*r,cx+Math.cos(ang)*r,cy+Math.sin(ang)*r);
+      }else{
+        g=c.createLinearGradient(L.qrX,L.qrY,L.qrX+L.qrSize,L.qrY+L.qrSize);
+      }
+      g.addColorStop(0,fg); g.addColorStop(1,$("inColor2").value);
+      fill=g;
+    }
+    c.fillStyle=fill;
+    var shape=state.shape;
+    var scale=state.anim==="pulse" ? 0.90+0.10*(0.5+0.5*Math.sin(phase*Math.PI*2)) : 1;
+    for(var y=0;y<n;y++)for(var x=0;x<n;x++){
+      if(!qr.isDark(y,x)||isEye(x,y,n)) continue;
+      var mx=L.qrX+(x+quiet)*cell, my=L.qrY+(y+quiet)*cell, ms=cell*scale;
+      drawShapeBox(c,mx+(cell-ms)/2,my+(cell-ms)/2,ms,shape);
+    }
+    var eyeFrame=state.eyeFrame, eyeBall=state.eyeBall;
+    [[0,0],[n-7,0],[0,n-7]].forEach(function(p){
+      var ex=L.qrX+(p[0]+quiet)*cell, ey=L.qrY+(p[1]+quiet)*cell, s=cell*7;
+      c.fillStyle=fill; eyeLayerPath(c,ex,ey,s,eyeFrame); c.fill();
+      c.fillStyle=bg; eyeLayerPath(c,ex+cell,ey+cell,s-cell*2,eyeFrame); c.fill();
+      c.fillStyle=fill; drawShapeBox(c,ex+cell*2,ey+cell*2,cell*3,eyeBall);
+    });
+
+    if(state.logoImg){
+      var ls=L.qrSize*parseInt($("inLogoSize").value,10)/100;
+      var lx=L.qrX+(L.qrSize-ls)/2, ly=L.qrY+(L.qrSize-ls)/2;
+      if($("inLogoBg").checked){
+        c.fillStyle=bg; c.beginPath(); c.roundRect(lx-ls*0.09,ly-ls*0.09,ls*1.18,ls*1.18,ls*0.16); c.fill();
+      }
+      c.save(); c.beginPath(); c.roundRect(lx,ly,ls,ls,ls*0.14); c.clip();
+      c.drawImage(state.logoImg,lx,ly,ls,ls); c.restore();
+    }
+
+    if(state.anim==="shine"){
+      c.save();
+      c.beginPath(); c.rect(L.qrX,L.qrY,L.qrSize,L.qrSize); c.clip();
+      var sx=L.qrX-L.qrSize+phase*2*L.qrSize;
+      var sg=c.createLinearGradient(sx,L.qrY,sx+L.qrSize*0.55,L.qrY+L.qrSize);
+      sg.addColorStop(0,"rgba(255,255,255,0)");
+      sg.addColorStop(0.5,"rgba(255,255,255,0.32)");
+      sg.addColorStop(1,"rgba(255,255,255,0)");
+      c.fillStyle=sg; c.fillRect(L.qrX,L.qrY,L.qrSize,L.qrSize);
+      c.restore();
+    }
+
+    // frame (on top)
+    c.strokeStyle=frameColor; c.lineCap="round";
+    if(L.frame==="border"){
+      c.lineWidth=size*0.018;
+      c.beginPath(); c.roundRect(L.inset,L.inset,size-L.inset*2,size-L.inset*2,size*0.045); c.stroke();
+    }else if(L.frame==="double"){
+      c.lineWidth=size*0.012;
+      c.beginPath(); c.roundRect(size*0.016,size*0.016,size*0.968,size*0.968,size*0.04); c.stroke();
+      c.lineWidth=size*0.006;
+      c.beginPath(); c.roundRect(size*0.034,size*0.034,size*0.932,size*0.932,size*0.032); c.stroke();
+    }else if(L.frame==="corners"){
+      var i=size*0.02, len=size*0.12;
+      c.lineWidth=size*0.02;
+      [[i,i,1,1],[size-i,i,-1,1],[i,size-i,1,-1],[size-i,size-i,-1,-1]].forEach(function(k){
+        c.beginPath();
+        c.moveTo(k[0]+k[2]*len,k[1]); c.lineTo(k[0],k[1]); c.lineTo(k[0],k[1]+k[3]*len);
+        c.stroke();
+      });
+    }else if(L.frame==="badge"){
+      c.lineWidth=size*0.014;
+      c.beginPath(); c.roundRect(L.inset,L.inset,size-L.inset*2,size-L.inset*2,size*0.045); c.stroke();
+      c.fillStyle="#ffffff";
+      c.font="700 "+(L.band*0.44)+"px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
+      c.textAlign="center"; c.textBaseline="middle";
+      c.fillText($("inFrameText").value||"SCAN ME",size/2,L.bandY+L.band/2+size*0.004);
+    }
+    return qr;
+  }
+
+  // ---------- Size ----------
+  function sizePx(){
+    var v=parseFloat($("inSizeValue").value)||1024, unit=$("inSizeUnit").value, dpi=parseInt($("inDpi").value,10);
+    var px = unit==="px"?v : unit==="cm"?v/2.54*dpi : unit==="mm"?v/25.4*dpi : v*dpi;
+    return Math.max(128,Math.min(4096,Math.round(px)));
+  }
+  function sizeInches(){
+    var v=parseFloat($("inSizeValue").value)||1024, unit=$("inSizeUnit").value, dpi=parseInt($("inDpi").value,10);
+    return unit==="px"?v/dpi : unit==="cm"?v/2.54 : unit==="mm"?v/25.4 : v;
+  }
+
+  // ---------- Render / animation loop ----------
+  var rafId=null;
+  function luminance(hex){
+    var r=parseInt(hex.slice(1,3),16)/255,g=parseInt(hex.slice(3,5),16)/255,b=parseInt(hex.slice(5,7),16)/255;
+    function f(v){return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);}
+    return 0.2126*f(r)+0.7152*f(g)+0.0722*f(b);
+  }
+  function updateUiBits(){
+    var plat=SOCIALS.filter(function(s){return s[0]===state.socialPlatform;})[0];
+    if(plat){
+      var img=$("socialLogoImg");
+      if(img.getAttribute("src")!==socialLogoUrl(plat)) img.src=socialLogoUrl(plat);
+      img.alt=plat[1];
+      $("socialLogoBtn").title=plat[1]+" — klik untuk ganti platform";
+      $("socialLogoBtn").setAttribute("aria-label","Platform: "+plat[1]+". Klik untuk ganti platform");
+      $("inSocialUser").placeholder=plat[5];
+      document.querySelectorAll("#socialMenu button").forEach(function(b){
+        b.classList.toggle("active",b.dataset.platform===state.socialPlatform);
+      });
+    }
+    $("frameTextWrap").classList.toggle("hidden",state.frame!=="badge");
+    var anim=state.anim!=="none";
+    // Mode animasi: Save As hanya GIF + SVG animasi. Mode statis: PNG/JPG/SVG/EPS/PDF.
+    $("btnGif").classList.toggle("hidden",!anim);
+    $("btnSvgAnim").classList.toggle("hidden",!anim);
+    ["btnPng","btnJpg","btnSvg","btnEps","btnPdf"].forEach(function(id){
+      $(id).classList.toggle("hidden",anim);
+    });
+    $("saveNote").innerHTML=anim
+      ? "🎞️ Mode animasi aktif — Save As hanya <b>GIF</b> dan <b>SVG animasi</b>. Matikan animasi (pilih \u201cTidak bergerak\u201d) untuk PNG/JPG/SVG/EPS/PDF."
+      : "💡 Logo di tengah memakai koreksi error level H. SVG/EPS/PDF mengikuti ukuran fisik (cm/inch + DPI) untuk cetak; EPS memakai warna solid tanpa logo. Bentuk hati/bintang tetap terbaca selama kontras cukup — selalu tes pindai sebelum dicetak ya.";
+    $("logoSizeLabel").textContent=$("inLogoSize").value;
+    var px=sizePx(), inch=sizeInches();
+    $("sizeInfo").textContent="Hasil unduhan: "+px+" × "+px+" px · ukuran fisik ±"+(inch*2.54).toFixed(2)+" cm ("+inch.toFixed(2)+" inch) pada "+$("inDpi").value+" DPI.";
+    var l1=luminance($("inColor").value), l2=luminance($("inBg").value);
+    var ratio=(Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05);
+    $("contrastWarn").classList.toggle("hidden",ratio>=3);
+  }
+  function stopLoop(){ if(rafId){ cancelAnimationFrame(rafId); rafId=null; } }
+  function startLoop(){
+    if(rafId) return;
+    var tick=function(t){
+      if(state.anim==="none"||!state.payloadText){ rafId=null; return; }
+      try{ paint(ctx,canvas.width,state.payloadText,(t%2400)/2400); }catch(e){}
+      rafId=requestAnimationFrame(tick);
+    };
+    rafId=requestAnimationFrame(tick);
+  }
+  function render(){
+    updateUiBits();
+    scheduleSaveDraft();
+    var text=payload();
+    state.payloadText=text;
+    $("payloadBox").textContent=text||"— isi dulu datanya ya —";
+    if(!text){ stopLoop(); ctx.clearRect(0,0,canvas.width,canvas.height); return; }
+    try{ paint(ctx,canvas.width,text,0); }
+    catch(e){ stopLoop(); $("payloadBox").textContent="Isi terlalu panjang untuk satu QR code. Pendekkan teks/link-nya ya."; return; }
+    if(state.anim!=="none") startLoop(); else stopLoop();
+  }
+  document.querySelectorAll("input,select,textarea").forEach(function(el){
+    el.addEventListener("input",render); el.addEventListener("change",render);
+  });
+  $("inLogo").addEventListener("change",function(){
+    var f=$("inLogo").files[0];
+    if(!f){ state.logoImg=null; state.logoDataUrl=null; render(); return; }
+    var reader=new FileReader();
+    reader.onload=function(){
+      state.logoDataUrl=reader.result;
+      var img=new Image();
+      img.onload=function(){ state.logoImg=img; render(); };
+      img.src=reader.result;
+    };
+    reader.readAsDataURL(f);
+  });
+
+  // ---------- Downloads ----------
+  function downloadBlob(name,blob){
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob); a.download=name; a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); },4000);
+  }
+  function fileBase(){ return "qr-code-"+state.type; }
+  function rasterCanvas(px){
+    var off=document.createElement("canvas"); off.width=off.height=px;
+    paint(off.getContext("2d"),px,state.payloadText,0);
+    return off;
+  }
+  function guard(){
+    if(!state.payloadText){ $("dlStatus").textContent="Isi dulu datanya ya, baru bisa diunduh."; return false; }
+    $("dlStatus").textContent=""; return true;
+  }
+  $("btnPng").addEventListener("click",function(){
+    if(!guard())return;
+    rasterCanvas(sizePx()).toBlob(function(b){ downloadBlob(fileBase()+".png",b); },"image/png");
+  });
+  $("btnJpg").addEventListener("click",function(){
+    if(!guard())return;
+    rasterCanvas(sizePx()).toBlob(function(b){ downloadBlob(fileBase()+".jpg",b); },"image/jpeg",0.92);
+  });
+  $("btnCopy").addEventListener("click",function(){
+    if(!guard())return;
+    if(navigator.clipboard) navigator.clipboard.writeText(state.payloadText);
+    $("dlStatus").textContent="Isi QR tersalin ✔";
+  });
+
+  // ----- SVG -----
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function f2(v){ return Math.round(v*100)/100; }
+  function svgShapeBox(x,y,s,shape,fill){
+    var cx=x+s/2, cy=y+s/2;
+    if(shape==="dots") return '<circle cx="'+f2(cx)+'" cy="'+f2(cy)+'" r="'+f2(s*0.42)+'" fill="'+fill+'"/>';
+    if(shape==="diamond") return '<polygon points="'+f2(cx)+','+f2(y+s*0.03)+' '+f2(x+s*0.97)+','+f2(cy)+' '+f2(cx)+','+f2(y+s*0.97)+' '+f2(x+s*0.03)+','+f2(cy)+'" fill="'+fill+'"/>';
+    if(shape==="rounded") return '<rect x="'+f2(x+s*0.03)+'" y="'+f2(y+s*0.03)+'" width="'+f2(s*0.94)+'" height="'+f2(s*0.94)+'" rx="'+f2(s*0.32)+'" fill="'+fill+'"/>';
+    if(shape==="heart"){
+      var hx=x+s*0.04, hy=y+s*0.04, t=s*0.92;
+      var d="M"+f2(hx+t/2)+" "+f2(hy+t*0.92)+
+        "C"+f2(hx-t*0.08)+" "+f2(hy+t*0.55)+" "+f2(hx+t*0.06)+" "+f2(hy+t*0.08)+" "+f2(hx+t*0.30)+" "+f2(hy+t*0.10)+
+        "C"+f2(hx+t*0.44)+" "+f2(hy+t*0.12)+" "+f2(hx+t/2)+" "+f2(hy+t*0.24)+" "+f2(hx+t/2)+" "+f2(hy+t*0.32)+
+        "C"+f2(hx+t/2)+" "+f2(hy+t*0.24)+" "+f2(hx+t*0.56)+" "+f2(hy+t*0.12)+" "+f2(hx+t*0.70)+" "+f2(hy+t*0.10)+
+        "C"+f2(hx+t*0.94)+" "+f2(hy+t*0.08)+" "+f2(hx+t*1.08)+" "+f2(hy+t*0.55)+" "+f2(hx+t/2)+" "+f2(hy+t*0.92)+"Z";
+      return '<path d="'+d+'" fill="'+fill+'"/>';
+    }
+    if(shape==="star"){
+      var pts=starPoints(cx,cy,s*0.48,s*0.21).map(function(p){return f2(p[0])+","+f2(p[1]);}).join(" ");
+      return '<polygon points="'+pts+'" fill="'+fill+'"/>';
+    }
+    return '<rect x="'+f2(x)+'" y="'+f2(y)+'" width="'+f2(s)+'" height="'+f2(s)+'" fill="'+fill+'"/>';
+  }
+  function svgEyeLayer(x,y,w,style,fill){
+    if(style==="circle") return '<circle cx="'+f2(x+w/2)+'" cy="'+f2(y+w/2)+'" r="'+f2(w/2)+'" fill="'+fill+'"/>';
+    if(style==="diamond") return '<polygon points="'+f2(x+w/2)+','+f2(y)+' '+f2(x+w)+','+f2(y+w/2)+' '+f2(x+w/2)+','+f2(y+w)+' '+f2(x)+','+f2(y+w/2)+'" fill="'+fill+'"/>';
+    var rx=style==="rounded"?w*0.28:0;
+    return '<rect x="'+f2(x)+'" y="'+f2(y)+'" width="'+f2(w)+'" height="'+f2(w)+'" rx="'+f2(rx)+'" fill="'+fill+'"/>';
+  }
+  function buildSvg(animated){
+    var size=1000, L=layoutFor(size), bg=$("inBg").value, fg=$("inColor").value, frameColor=$("inFrameColor").value;
+    var inch=sizeInches().toFixed(3);
+    var parts=['<svg xmlns="http://www.w3.org/2000/svg" width="'+inch+'in" height="'+inch+'in" viewBox="0 0 1000 1000">'];
+    var fill=fg, defs="";
+    if($("inGradient").checked){
+      var animGrad=(animated&&state.anim==="gradient")
+        ? '<animate attributeName="x1" values="0;1;0" dur="2.4s" repeatCount="indefinite"/><animate attributeName="y1" values="0;1;0" dur="2.4s" repeatCount="indefinite"/><animate attributeName="x2" values="1;0;1" dur="2.4s" repeatCount="indefinite"/><animate attributeName="y2" values="1;0;1" dur="2.4s" repeatCount="indefinite"/>' : "";
+      defs+='<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+fg+'"/><stop offset="1" stop-color="'+$("inColor2").value+'"/>'+animGrad+'</linearGradient>';
+      fill="url(#g)";
+    }
+    if(animated&&state.anim==="shine"){
+      defs+='<linearGradient id="shine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.32"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>';
+    }
+    if(defs) parts.push("<defs>"+defs+"</defs>");
+    if(animated&&state.anim==="pulse"){
+      parts.push("<style>.qr-pulse{transform-box:fill-box;transform-origin:center;animation:qrpulse 2.4s ease-in-out infinite}@keyframes qrpulse{0%,100%{transform:scale(1)}50%{transform:scale(0.965)}}</style>");
+    }
+    parts.push('<rect width="1000" height="1000" fill="'+bg+'"/>');
+    if(L.frame==="badge"){
+      parts.push('<clipPath id="badgeClip"><rect x="'+f2(L.inset)+'" y="'+f2(L.inset)+'" width="'+f2(1000-L.inset*2)+'" height="'+f2(1000-L.inset*2)+'" rx="45"/></clipPath>');
+      parts.push('<rect x="'+f2(L.inset)+'" y="'+f2(L.bandY)+'" width="'+f2(1000-L.inset*2)+'" height="'+f2(L.band)+'" fill="'+frameColor+'" clip-path="url(#badgeClip)"/>');
+    }
+    var qr=buildQR(state.payloadText), n=qr.getModuleCount(), quiet=4;
+    var cell=L.qrSize/(n+quiet*2), shape=state.shape;
+    var group=[];
+    for(var y=0;y<n;y++)for(var x=0;x<n;x++){
+      if(!qr.isDark(y,x)||isEye(x,y,n)) continue;
+      group.push(svgShapeBox(L.qrX+(x+quiet)*cell,L.qrY+(y+quiet)*cell,cell,shape,fill));
+    }
+    [[0,0],[n-7,0],[0,n-7]].forEach(function(p){
+      var ex=L.qrX+(p[0]+quiet)*cell, ey=L.qrY+(p[1]+quiet)*cell, s=cell*7;
+      group.push(svgEyeLayer(ex,ey,s,state.eyeFrame,fill));
+      group.push(svgEyeLayer(ex+cell,ey+cell,s-cell*2,state.eyeFrame,bg));
+      group.push(svgShapeBox(ex+cell*2,ey+cell*2,cell*3,state.eyeBall,fill));
+    });
+    parts.push(animated&&state.anim==="pulse" ? '<g class="qr-pulse">'+group.join("")+"</g>" : group.join(""));
+    if(state.logoDataUrl){
+      var ls=L.qrSize*parseInt($("inLogoSize").value,10)/100;
+      var lx=L.qrX+(L.qrSize-ls)/2, ly=L.qrY+(L.qrSize-ls)/2;
+      if($("inLogoBg").checked) parts.push('<rect x="'+f2(lx-ls*0.09)+'" y="'+f2(ly-ls*0.09)+'" width="'+f2(ls*1.18)+'" height="'+f2(ls*1.18)+'" rx="'+f2(ls*0.16)+'" fill="'+bg+'"/>');
+      parts.push('<image x="'+f2(lx)+'" y="'+f2(ly)+'" width="'+f2(ls)+'" height="'+f2(ls)+'" href="'+state.logoDataUrl+'"/>');
+    }
+    if(animated&&state.anim==="shine"){
+      parts.push('<rect x="'+f2(L.qrX-L.qrSize)+'" y="'+f2(L.qrY)+'" width="'+f2(L.qrSize)+'" height="'+f2(L.qrSize)+'" fill="url(#shine)"><animate attributeName="x" values="'+f2(L.qrX-L.qrSize)+';'+f2(L.qrX+L.qrSize)+'" dur="2.4s" repeatCount="indefinite"/></rect>');
+    }
+    if(L.frame==="border"){
+      parts.push('<rect x="'+f2(L.inset)+'" y="'+f2(L.inset)+'" width="'+f2(1000-L.inset*2)+'" height="'+f2(1000-L.inset*2)+'" rx="45" fill="none" stroke="'+frameColor+'" stroke-width="18"/>');
+    }else if(L.frame==="double"){
+      parts.push('<rect x="16" y="16" width="968" height="968" rx="40" fill="none" stroke="'+frameColor+'" stroke-width="12"/>');
+      parts.push('<rect x="34" y="34" width="932" height="932" rx="32" fill="none" stroke="'+frameColor+'" stroke-width="6"/>');
+    }else if(L.frame==="corners"){
+      var i=20,len=120;
+      [[i,i,1,1],[1000-i,i,-1,1],[i,1000-i,1,-1],[1000-i,1000-i,-1,-1]].forEach(function(k){
+        parts.push('<path d="M'+(k[0]+k[2]*len)+' '+k[1]+' L'+k[0]+' '+k[1]+' L'+k[0]+' '+(k[1]+k[3]*len)+'" fill="none" stroke="'+frameColor+'" stroke-width="20" stroke-linecap="round"/>');
+      });
+    }else if(L.frame==="badge"){
+      parts.push('<rect x="'+f2(L.inset)+'" y="'+f2(L.inset)+'" width="'+f2(1000-L.inset*2)+'" height="'+f2(1000-L.inset*2)+'" rx="45" fill="none" stroke="'+frameColor+'" stroke-width="14"/>');
+      parts.push('<text x="500" y="'+f2(L.bandY+L.band/2)+'" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="'+f2(L.band*0.44)+'" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">'+esc($("inFrameText").value||"SCAN ME")+"</text>");
+    }
+    parts.push("</svg>");
+    return parts.join("");
+  }
+  $("btnSvg").addEventListener("click",function(){
+    if(!guard())return;
+    downloadBlob(fileBase()+".svg",new Blob([buildSvg(false)],{type:"image/svg+xml"}));
+  });
+  $("btnSvgAnim").addEventListener("click",function(){
+    if(!guard())return;
+    downloadBlob(fileBase()+"-animasi.svg",new Blob([buildSvg(true)],{type:"image/svg+xml"}));
+  });
+
+  // ----- EPS -----
+  function hexRgb(hex){
+    return [parseInt(hex.slice(1,3),16)/255,parseInt(hex.slice(3,5),16)/255,parseInt(hex.slice(5,7),16)/255];
+  }
+  function buildEps(){
+    var pt=Math.round(sizeInches()*72), size=1000, L=layoutFor(size);
+    var bg=hexRgb($("inBg").value), fg=hexRgb($("inColor").value), fc=hexRgb($("inFrameColor").value);
+    function col(c){ return c.map(function(v){return v.toFixed(4);}).join(" ")+" setrgbcolor"; }
+    var out=["%!PS-Adobe-3.0 EPSF-3.0","%%BoundingBox: 0 0 "+pt+" "+pt,"%%Title: QR Code","%%EndComments",
+      (pt/1000).toFixed(6)+" dup scale","0 1000 translate 1 -1 scale"];
+    function rect(x,y,w,h,c){ out.push(col(c),"newpath "+f2(x)+" "+f2(y)+" moveto "+f2(x+w)+" "+f2(y)+" lineto "+f2(x+w)+" "+f2(y+h)+" lineto "+f2(x)+" "+f2(y+h)+" lineto closepath fill"); }
+    function circle(cx,cy,r,c){ out.push(col(c),"newpath "+f2(cx)+" "+f2(cy)+" "+f2(r)+" 0 360 arc closepath fill"); }
+    function poly(pts,c){
+      var s=col(c)+"\nnewpath "+f2(pts[0][0])+" "+f2(pts[0][1])+" moveto ";
+      for(var i=1;i<pts.length;i++) s+=f2(pts[i][0])+" "+f2(pts[i][1])+" lineto ";
+      out.push(s+"closepath fill");
+    }
+    function shapeEps(x,y,s,shape,c){
+      var cx=x+s/2, cy=y+s/2;
+      if(shape==="dots") circle(cx,cy,s*0.42,c);
+      else if(shape==="diamond") poly([[cx,y+s*0.03],[x+s*0.97,cy],[cx,y+s*0.97],[x+s*0.03,cy]],c);
+      else if(shape==="star") poly(starPoints(cx,cy,s*0.48,s*0.21),c);
+      else if(shape==="heart"){
+        var hx=x+s*0.04, hy=y+s*0.04, t=s*0.92;
+        out.push(col(c),"newpath "+f2(hx+t/2)+" "+f2(hy+t*0.92)+" moveto "+
+          f2(hx-t*0.08)+" "+f2(hy+t*0.55)+" "+f2(hx+t*0.06)+" "+f2(hy+t*0.08)+" "+f2(hx+t*0.30)+" "+f2(hy+t*0.10)+" curveto "+
+          f2(hx+t*0.44)+" "+f2(hy+t*0.12)+" "+f2(hx+t/2)+" "+f2(hy+t*0.24)+" "+f2(hx+t/2)+" "+f2(hy+t*0.32)+" curveto "+
+          f2(hx+t/2)+" "+f2(hy+t*0.24)+" "+f2(hx+t*0.56)+" "+f2(hy+t*0.12)+" "+f2(hx+t*0.70)+" "+f2(hy+t*0.10)+" curveto "+
+          f2(hx+t*0.94)+" "+f2(hy+t*0.08)+" "+f2(hx+t*1.08)+" "+f2(hy+t*0.55)+" "+f2(hx+t/2)+" "+f2(hy+t*0.92)+" curveto closepath fill");
+      }
+      else rect(x,y,s,s,c); // square & rounded (approx)
+    }
+    function eyeEps(x,y,w,style,c){
+      if(style==="circle") circle(x+w/2,y+w/2,w/2,c);
+      else if(style==="diamond") poly([[x+w/2,y],[x+w,y+w/2],[x+w/2,y+w],[x,y+w/2]],c);
+      else rect(x,y,w,w,c);
+    }
+    rect(0,0,1000,1000,bg);
+    if(L.frame==="badge") rect(L.inset,L.bandY,1000-L.inset*2,L.band,fc);
+    var qr=buildQR(state.payloadText), n=qr.getModuleCount(), quiet=4;
+    var cell=L.qrSize/(n+quiet*2), shape=state.shape;
+    for(var y=0;y<n;y++)for(var x=0;x<n;x++){
+      if(!qr.isDark(y,x)||isEye(x,y,n)) continue;
+      shapeEps(L.qrX+(x+quiet)*cell,L.qrY+(y+quiet)*cell,cell,shape,fg);
+    }
+    [[0,0],[n-7,0],[0,n-7]].forEach(function(p){
+      var ex=L.qrX+(p[0]+quiet)*cell, ey=L.qrY+(p[1]+quiet)*cell, s=cell*7;
+      eyeEps(ex,ey,s,state.eyeFrame,fg);
+      eyeEps(ex+cell,ey+cell,s-cell*2,state.eyeFrame,bg);
+      shapeEps(ex+cell*2,ey+cell*2,cell*3,state.eyeBall,fg);
+    });
+    function strokeRect(x,y,w,h,lw,c){
+      out.push(col(c),lw+" setlinewidth","newpath "+f2(x)+" "+f2(y)+" moveto "+f2(x+w)+" "+f2(y)+" lineto "+f2(x+w)+" "+f2(y+h)+" lineto "+f2(x)+" "+f2(y+h)+" lineto closepath stroke");
+    }
+    if(L.frame==="border") strokeRect(L.inset,L.inset,1000-L.inset*2,1000-L.inset*2,18,fc);
+    else if(L.frame==="double"){ strokeRect(16,16,968,968,12,fc); strokeRect(34,34,932,932,6,fc); }
+    else if(L.frame==="corners"){
+      var i=20,len=120;
+      out.push(col(fc),"20 setlinewidth 1 setlinecap");
+      [[i,i,1,1],[1000-i,i,-1,1],[i,1000-i,1,-1],[1000-i,1000-i,-1,-1]].forEach(function(k){
+        out.push("newpath "+(k[0]+k[2]*len)+" "+k[1]+" moveto "+k[0]+" "+k[1]+" lineto "+k[0]+" "+(k[1]+k[3]*len)+" lineto stroke");
+      });
+    }else if(L.frame==="badge"){
+      strokeRect(L.inset,L.inset,1000-L.inset*2,1000-L.inset*2,14,fc);
+      var txt=($("inFrameText").value||"SCAN ME").replace(/[()\\]/g,"");
+      out.push("1 1 1 setrgbcolor","/Helvetica-Bold findfont "+f2(L.band*0.44)+" scalefont setfont",
+        "gsave 500 "+f2(L.bandY+L.band/2)+" translate 1 -1 scale",
+        "("+txt+") dup stringwidth pop -2 div "+f2(-L.band*0.16)+" moveto show grestore");
+    }
+    out.push("showpage","%%EOF");
+    return out.join("\n");
+  }
+  $("btnEps").addEventListener("click",function(){
+    if(!guard())return;
+    downloadBlob(fileBase()+".eps",new Blob([buildEps()],{type:"application/postscript"}));
+    $("dlStatus").textContent="EPS terunduh (warna solid, tanpa logo).";
+  });
+
+  // ----- PDF (JPEG embedded) -----
+  function buildPdf(){
+    var px=Math.min(sizePx(),2048);
+    var dataUrl=rasterCanvas(px).toDataURL("image/jpeg",0.92);
+    var b64=dataUrl.split(",")[1], bin=atob(b64), jpg=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) jpg[i]=bin.charCodeAt(i);
+    var pt=Math.round(sizeInches()*72);
+    var enc=new TextEncoder(), chunks=[], offsets=[], pos=0;
+    function push(bytes){ chunks.push(bytes); pos+=bytes.length; }
+    function pushStr(s){ push(enc.encode(s)); }
+    pushStr("%PDF-1.4\n");
+    var objs=[
+      "<< /Type /Catalog /Pages 2 0 R >>",
+      "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+      "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+pt+" "+pt+"] /Resources << /XObject << /Im0 5 0 R >> >> /Contents 4 0 R >>",
+      null, null
+    ];
+    var content="q "+pt+" 0 0 "+pt+" 0 0 cm /Im0 Do Q";
+    objs[3]="<< /Length "+content.length+" >>\nstream\n"+content+"\nendstream";
+    for(var o=1;o<=5;o++){
+      offsets[o]=pos;
+      if(o===5){
+        pushStr("5 0 obj\n<< /Type /XObject /Subtype /Image /Width "+px+" /Height "+px+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+jpg.length+" >>\nstream\n");
+        push(jpg);
+        pushStr("\nendstream\nendobj\n");
+      }else{
+        pushStr(o+" 0 obj\n"+objs[o-1]+"\nendobj\n");
+      }
+    }
+    var xrefPos=pos;
+    var xref="xref\n0 6\n0000000000 65535 f \n";
+    for(var k=1;k<=5;k++) xref+=String(offsets[k]).padStart(10,"0")+" 00000 n \n";
+    pushStr(xref+"trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n"+xrefPos+"\n%%EOF");
+    var total=chunks.reduce(function(a,c){return a+c.length;},0);
+    var out=new Uint8Array(total), off=0;
+    chunks.forEach(function(c){ out.set(c,off); off+=c.length; });
+    return new Blob([out],{type:"application/pdf"});
+  }
+  $("btnPdf").addEventListener("click",function(){
+    if(!guard())return;
+    downloadBlob(fileBase()+".pdf",buildPdf());
+  });
+
+  // ----- GIF animasi -----
+  $("btnGif").addEventListener("click",async function(){
+    if(!guard())return;
+    var btn=$("btnGif"); btn.disabled=true;
+    $("dlStatus").textContent="Membuat GIF animasi…";
+    try{
+      var mod=await import("https://cdn.jsdelivr.net/npm/gifenc@1.0.3/dist/gifenc.esm.js");
+      var px=Math.min(sizePx(),640);
+      var off=document.createElement("canvas"); off.width=off.height=px;
+      var octx=off.getContext("2d",{willReadFrequently:true});
+      var gif=mod.GIFEncoder(), frames=24;
+      for(var i=0;i<frames;i++){
+        paint(octx,px,state.payloadText,i/frames);
+        var data=octx.getImageData(0,0,px,px).data;
+        var palette=mod.quantize(data,256);
+        var index=mod.applyPalette(data,palette);
+        gif.writeFrame(index,px,px,{palette:palette,delay:100,repeat:0});
+        $("dlStatus").textContent="Membuat GIF animasi… frame "+(i+1)+"/"+frames;
+        await new Promise(function(r){ setTimeout(r,0); });
+      }
+      gif.finish();
+      downloadBlob(fileBase()+"-animasi.gif",new Blob([gif.bytes()],{type:"image/gif"}));
+      $("dlStatus").textContent="GIF animasi terunduh ✔ ("+px+"×"+px+" px)";
+    }catch(e){
+      $("dlStatus").textContent="Gagal membuat GIF (perlu koneksi internet untuk library encoder). Coba SVG animasi ya.";
+    }
+    btn.disabled=false;
+  });
+
+
+  // ---------- Draf lokal (localStorage, bukan server) ----------
+  var DRAFT_KEY="qr-generator-draft-v1", draftTimer=null;
+  function collectDraft(){
+    var inputs={};
+    document.querySelectorAll("input,select,textarea").forEach(function(el){
+      if(!el.id||el.type==="file"||el.id==="inWifiPass") return; // password WiFi tidak disimpan
+      inputs[el.id]=el.type==="checkbox"?el.checked:el.value;
+    });
+    return {
+      state:{type:state.type,socialPlatform:state.socialPlatform,shape:state.shape,
+             eyeFrame:state.eyeFrame,eyeBall:state.eyeBall,frame:state.frame,anim:state.anim},
+      inputs:inputs,
+      logoDataUrl:(state.logoDataUrl&&state.logoDataUrl.length<1500000)?state.logoDataUrl:null,
+      savedAt:Date.now()
+    };
+  }
+  function saveDraft(){
+    try{
+      localStorage.setItem(DRAFT_KEY,JSON.stringify(collectDraft()));
+      $("draftStatus").textContent="💾 Draf tersimpan otomatis di browser ini · "+new Date().toLocaleTimeString("id-ID");
+    }catch(e){
+      $("draftStatus").textContent="⚠️ Draf tidak bisa disimpan di browser ini — unduh hasilmu sebelum menutup halaman ya.";
+    }
+  }
+  function scheduleSaveDraft(){
+    clearTimeout(draftTimer);
+    draftTimer=setTimeout(saveDraft,400);
+  }
+  function restoreDraft(){
+    var raw=null;
+    try{ raw=localStorage.getItem(DRAFT_KEY); }catch(e){}
+    if(!raw) return;
+    try{
+      var d=JSON.parse(raw);
+      if(d.state){
+        ["type","socialPlatform","shape","eyeFrame","eyeBall","frame","anim"].forEach(function(k){
+          if(d.state[k]) state[k]=d.state[k];
+        });
+      }
+      if(d.inputs) Object.keys(d.inputs).forEach(function(id){
+        var el=$(id); if(!el) return;
+        if(el.type==="checkbox") el.checked=!!d.inputs[id]; else el.value=d.inputs[id];
+      });
+      document.querySelectorAll("#typeTabs button").forEach(function(b){
+        b.classList.toggle("active",b.dataset.type===state.type);
+      });
+      TYPES.forEach(function(t){ $("field-"+t).classList.toggle("hidden",t!==state.type); });
+      pickerRefreshers.forEach(function(fn){ fn(); });
+      if(d.logoDataUrl){
+        state.logoDataUrl=d.logoDataUrl;
+        var img=new Image();
+        img.onload=function(){ state.logoImg=img; render(); };
+        img.src=d.logoDataUrl;
+      }
+      $("draftStatus").textContent="💾 Draf sebelumnya dipulihkan dari browser ini.";
+    }catch(e){}
+  }
+  $("btnClearDraft").addEventListener("click",function(){
+    try{ localStorage.removeItem(DRAFT_KEY); }catch(e){}
+    location.reload();
+  });
+  restoreDraft();
+  render();
+})();
+</script>
+</body>
+</html>
