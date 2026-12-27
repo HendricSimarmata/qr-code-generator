@@ -4,67 +4,147 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>QR Code Generator — Hendric</title>
-<meta name="description" content="Buat QR code persegi untuk link, teks, WhatsApp, telepon, Google Maps, WiFi, email, dan sosial media. Logo di tengah, bentuk unik, bingkai, animasi, masa berlaku. Unduh JPG, PNG, SVG, EPS, PDF, GIF.">
+<meta name="description" content="Buat QR code persegi untuk link, teks, WhatsApp, telepon, Google Maps, WiFi, email, dan sosial media. Logo di tengah, bentuk unik, bingkai, dan animasi. Unduh PNG, JPG, SVG, EPS, PDF, dan GIF.">
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <style>
-  :root{--bg:#0f1220;--card:#1a1e33;--line:#2b3050;--text:#eef0ff;--muted:#9aa3c7;--accent:#4f7cff;--accent2:#8a5cff;--warn:#ffb454}
+  /* Arah desain (antislop): bengkel cetak. Kertas hangat, tinta, satu aksen teal.
+     Tanpa gradasi biru-ungu, tanpa glow, tanpa kaca. Bayangan keras seperti cetakan. */
+  :root{
+    --paper:#f4eee1; --sheet:#fffdf6; --ink:#1c1a15; --muted:#5d5647;
+    --line:#d8cfba; --accent:#0e6e63; --accent-ink:#ffffff; --warn:#9a4a00;
+    --radius:6px;
+  }
   *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(1000px 600px at 80% -10%,#2a2f5e,var(--bg));color:var(--text);min-height:100vh}
-  header{padding:28px 20px 8px;text-align:center}
-  header h1{margin:0;font-size:clamp(24px,4vw,36px)}
-  header p{color:var(--muted);margin:8px 0 0}
-  main{max-width:1120px;margin:20px auto 40px;padding:0 16px;display:grid;grid-template-columns:1fr 390px;gap:20px;align-items:start}
-  @media(max-width:880px){main{grid-template-columns:1fr}}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:20px}
-  .card h2{margin:0 0 4px;font-size:17px}
-  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
-  .tabs button{background:#12162b;color:var(--muted);border:1px solid var(--line);padding:9px 14px;border-radius:999px;cursor:pointer;font-size:14px}
-  .tabs button.active{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
-  label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}
-  input[type=text],input[type=url],input[type=tel],input[type=email],input[type=password],input[type=number],input[type=datetime-local],textarea,select{width:100%;background:#12162b;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 12px;font-size:15px}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+  header{max-width:1120px;margin:0 auto;padding:34px 16px 0;display:flex;gap:16px;align-items:flex-start}
+  .eyeMark{flex:none;width:52px;height:52px;border:5px solid var(--ink);position:relative;margin-top:4px;background:var(--sheet)}
+  .eyeMark::after{content:"";position:absolute;inset:11px;background:var(--accent)}
+  header h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(28px,4.5vw,42px);line-height:1.05;letter-spacing:-.01em}
+  header p{color:var(--muted);margin:8px 0 0;font-size:15px;max-width:56ch;line-height:1.55}
+  .headRule{max-width:1120px;margin:22px auto 0;padding:0 16px}
+  .headRule div{border-top:3px solid var(--ink)}
+
+  main{max-width:1120px;margin:8px auto 44px;padding:0 16px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:36px;align-items:start}
+  .card{padding:26px 0 30px;border-bottom:1px solid var(--line)}
+  .card h2{margin:0 0 14px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .card h2 .no{color:var(--accent)}
+
+  .tabs{display:flex;gap:0;flex-wrap:wrap;margin:4px 0 8px;border:1.5px solid var(--ink);width:fit-content;max-width:100%}
+  .tabs button{background:transparent;color:var(--ink);border:none;border-right:1px solid var(--line);
+    padding:11px 15px;cursor:pointer;font-size:14px;min-height:44px}
+  .tabs button:last-child{border-right:none}
+  .tabs button:hover{background:#e9e0ca}
+  .tabs button.active{background:var(--ink);color:var(--paper);font-weight:700}
+
+  label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin:16px 0 6px}
+  input[type=text],input[type=url],input[type=tel],input[type=email],input[type=password],
+  input[type=number],textarea,select{
+    width:100%;background:var(--sheet);border:1.5px solid var(--ink);color:var(--ink);
+    border-radius:var(--radius);padding:11px 12px;font-size:15px;min-height:44px}
   textarea{min-height:80px;resize:vertical}
-  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
-  @media(max-width:560px){.row,.row3{grid-template-columns:1fr}}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
   .phoneRow{display:grid;grid-template-columns:150px 1fr;gap:10px}
   .socialRow{display:flex;align-items:stretch;position:relative}
-  .socialLogoBtn{display:flex;align-items:center;gap:5px;background:#0d1022;border:1px solid var(--line);border-right:none;border-radius:10px 0 0 10px;padding:0 12px;cursor:pointer;color:var(--muted)}
+  .socialLogoBtn{display:flex;align-items:center;gap:5px;background:var(--sheet);
+    border:1.5px solid var(--ink);border-right:none;border-radius:var(--radius) 0 0 var(--radius);
+    padding:0 12px;cursor:pointer;color:var(--muted);min-height:44px}
   .socialLogoBtn img{width:24px;height:24px;display:block}
   .socialLogoBtn .caret{font-size:11px}
-  .socialRow input{border-radius:0 10px 10px 0}
-  .socialMenu{position:absolute;top:calc(100% + 6px);left:0;z-index:30;background:#12162b;border:1px solid var(--line);border-radius:12px;padding:6px;min-width:210px;box-shadow:0 14px 34px rgba(0,0,0,.45)}
-  .socialMenu button{display:flex;align-items:center;gap:11px;width:100%;background:none;border:none;color:var(--text);padding:9px 10px;border-radius:9px;cursor:pointer;font-size:14.5px;text-align:left}
-  .socialMenu button:hover,.socialMenu button.active{background:#1e2447}
+  .socialRow input{border-radius:0 var(--radius) var(--radius) 0}
+  .socialMenu{position:absolute;top:calc(100% + 6px);left:0;z-index:30;background:var(--sheet);
+    border:1.5px solid var(--ink);border-radius:var(--radius);padding:6px;min-width:210px;
+    box-shadow:6px 6px 0 rgba(28,26,21,.85)}
+  .socialMenu button{display:flex;align-items:center;gap:11px;width:100%;background:none;border:none;
+    color:var(--ink);padding:10px;cursor:pointer;font-size:14.5px;text-align:left;min-height:44px}
+  .socialMenu button:hover,.socialMenu button.active{background:#e9e0ca}
   .socialMenu img{width:22px;height:22px;display:block}
+
   .picker{position:relative}
-  .pickerBtn{width:100%;display:flex;align-items:center;gap:10px;background:#12162b;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:7px 12px;cursor:pointer;font-size:14.5px;text-align:left}
-  .pickerBtn svg{width:34px;height:34px;border-radius:7px;flex:none;background:#fff}
+  .pickerBtn{width:100%;display:flex;align-items:center;gap:10px;background:var(--sheet);
+    border:1.5px solid var(--ink);color:var(--ink);border-radius:var(--radius);
+    padding:6px 12px;cursor:pointer;font-size:14.5px;text-align:left;min-height:48px}
+  .pickerBtn svg{width:34px;height:34px;border:1px solid var(--line);flex:none;background:#fff}
   .pickerBtn .caret{margin-left:auto;color:var(--muted);font-size:11px}
-  .pickerMenu{max-height:330px;overflow:auto;position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:40;background:#12162b;border:1px solid var(--line);border-radius:12px;padding:8px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;box-shadow:0 14px 34px rgba(0,0,0,.45)}
-  .pickerMenu button{background:#0d1022;border:1px solid var(--line);border-radius:10px;padding:8px 4px;cursor:pointer;color:var(--muted);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:6px;line-height:1.25}
-  .pickerMenu button svg{width:44px;height:44px;border-radius:8px;background:#fff}
-  .pickerMenu button:hover{border-color:var(--accent);color:var(--text)}
-  .pickerMenu button.active{border-color:var(--accent);color:var(--text);background:#1e2447}
-  input[type=color]{width:100%;height:42px;border:1px solid var(--line);border-radius:10px;background:#12162b;padding:4px;cursor:pointer}
-  input[type=range]{width:100%}
-  input[type=file]{width:100%;color:var(--muted);font-size:14px}
-  .check{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text);margin-top:14px}
-  .check input{width:18px;height:18px}
-  .preview{text-align:center;position:sticky;top:16px}
-  #qrCanvas{max-width:100%;height:auto;background:#fff;border-radius:14px}
-  .btn{display:inline-block;width:100%;margin-top:10px;padding:12px;border:none;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;color:#fff;background:linear-gradient(90deg,var(--accent),var(--accent2))}
-  .btn.secondary{background:#12162b;border:1px solid var(--line);color:var(--text)}
+  .pickerMenu{max-height:330px;overflow:auto;position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:40;
+    background:var(--sheet);border:1.5px solid var(--ink);border-radius:var(--radius);padding:8px;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:8px;box-shadow:6px 6px 0 rgba(28,26,21,.85)}
+  .pickerMenu button{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:8px 4px;
+    cursor:pointer;color:var(--muted);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:6px;line-height:1.25}
+  .pickerMenu button svg{width:44px;height:44px;background:#fff}
+  .pickerMenu button:hover{border-color:var(--ink);color:var(--ink)}
+  .pickerMenu button.active{border:2px solid var(--accent);color:var(--ink);font-weight:700}
+
+  input[type=color]{width:100%;height:44px;border:1.5px solid var(--ink);border-radius:var(--radius);
+    background:var(--sheet);padding:4px;cursor:pointer}
+  input[type=range]{width:100%;accent-color:var(--accent);min-height:32px}
+  input[type=file]{width:100%;color:var(--muted);font-size:14px;padding:8px 0}
+  .check{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);margin-top:16px;min-height:32px}
+  .check input{width:19px;height:19px;accent-color:var(--accent)}
+  button{font-family:inherit}
+  #removeLogo,#recropLogo,#btnClearDraft{background:transparent;border:1.5px solid var(--ink);color:var(--ink);
+    border-radius:var(--radius);padding:9px 14px;cursor:pointer;font-size:13.5px;min-height:40px}
+  #removeLogo:hover,#recropLogo:hover,#btnClearDraft:hover{background:#e9e0ca}
+
+  .preview{text-align:center;position:sticky;top:20px;background:var(--sheet);
+    border:1.5px solid var(--ink);box-shadow:8px 8px 0 rgba(28,26,21,.9);padding:22px 20px 24px;margin-top:26px}
+  .preview h2{text-align:left}
+  #qrCanvas{max-width:100%;height:auto;background:#fff;border:1px solid var(--line)}
+  .btn{display:inline-block;width:100%;margin-top:10px;padding:13px;border:1.5px solid var(--ink);
+    border-radius:var(--radius);font-size:15px;font-weight:700;cursor:pointer;min-height:48px;
+    color:var(--accent-ink);background:var(--accent)}
+  .btn:hover{background:#0a574e}
+  .btn.secondary{background:var(--sheet);color:var(--ink)}
+  .btn.secondary:hover{background:#e9e0ca}
   .btnGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .btnGrid .btn{margin-top:10px}
   .presetRow{display:flex;gap:8px;margin-top:10px}
-  .presetRow button{flex:1;background:#12162b;color:var(--muted);border:1px solid var(--line);padding:8px;border-radius:10px;cursor:pointer;font-size:13px}
-  .note{font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:14px;text-align:left}
-  .warn{color:var(--warn)}
-  .payload{word-break:break-all;font-size:12px;color:var(--muted);background:#12162b;border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:12px;text-align:left;max-height:90px;overflow:auto}
+  .presetRow button{flex:1;background:transparent;color:var(--ink);border:1px solid var(--ink);
+    padding:9px;border-radius:var(--radius);cursor:pointer;font-size:13px;min-height:40px}
+  .presetRow button:hover{background:#e9e0ca}
+  .note{font-size:13px;color:var(--muted);line-height:1.6;margin-top:14px;text-align:left}
+  .warn{color:var(--warn);font-weight:600}
+  .payload{word-break:break-all;font-size:12px;color:var(--ink);background:var(--paper);
+    border:1px dashed var(--muted);border-radius:var(--radius);padding:10px;margin-top:12px;
+    text-align:left;max-height:90px;overflow:auto;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
   .hidden{display:none!important}
   #redirectBox{max-width:520px;margin:12vh auto;text-align:center;padding:0 16px}
-  #redirectBox .card{padding:36px 24px}
-  footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 28px}
+  #redirectBox .card{background:var(--sheet);border:1.5px solid var(--ink);padding:36px 24px;box-shadow:8px 8px 0 rgba(28,26,21,.9)}
+  footer{max-width:1120px;margin:0 auto;color:var(--muted);font-size:13px;padding:0 16px 32px}
+
+  .modalOverlay{position:fixed;inset:0;background:rgba(28,26,21,.72);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+  .modalCard{background:var(--sheet);border:1.5px solid var(--ink);box-shadow:8px 8px 0 rgba(28,26,21,.9);
+    padding:20px;max-width:380px;width:100%;text-align:center}
+  .modalCard h3{margin:0 0 6px;font-size:17px;font-family:Georgia,"Times New Roman",serif}
+  #cropCanvas{width:100%;max-width:320px;aspect-ratio:1;border:1.5px solid var(--ink);touch-action:none;cursor:grab;background:#0b1220}
+  #cropCanvas:active{cursor:grabbing}
+  .cropShapeRow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0 4px}
+  .cropShapeRow button{padding:9px 14px;border-radius:var(--radius);border:1.5px solid var(--ink);
+    background:transparent;color:var(--ink);cursor:pointer;font-size:14px;min-height:42px}
+  .cropShapeRow button.active{background:var(--ink);color:var(--paper);font-weight:700}
+  .modalBtns{display:flex;gap:8px;margin-top:14px}
+  .modalBtns button{flex:1;padding:12px;border-radius:var(--radius);border:1.5px solid var(--ink);cursor:pointer;font-size:14px;min-height:46px}
+  #cropApply{background:var(--accent);color:var(--accent-ink);font-weight:700}
+  #cropCancel{background:transparent;color:var(--ink)}
+
+  @media(max-width:900px){
+    main{grid-template-columns:1fr;gap:8px}
+    .preview{order:-1;position:static;margin-top:18px}
+    #qrCanvas{max-height:52vh;width:auto}
+  }
+  @media(max-width:560px){
+    .row,.row3{grid-template-columns:1fr}
+    .phoneRow{grid-template-columns:132px 1fr}
+    .tabs{width:100%}
+    .tabs button{flex:1 1 30%;border-bottom:1px solid var(--line)}
+    header{padding-top:24px}
+    .eyeMark{width:42px;height:42px;border-width:4px}
+    .eyeMark::after{inset:9px}
+  }
 </style>
 </head>
 <body>
@@ -79,23 +159,27 @@
 
 <div id="app">
 <header>
-  <h1>🔳 QR Code Generator</h1>
-  <p>Versi persegi/petak — logo di tengah, bentuk unik, bingkai, animasi — tanpa disimpan di server</p>
+  <div class="eyeMark" aria-hidden="true"></div>
+  <div>
+    <h1>QR Code Generator</h1>
+    <p>Buat QR persegi untuk link, WhatsApp, WiFi, dan lainnya. Atur bentuk, warna, logo, bingkai, dan animasinya, lalu unduh. Semua dikerjakan di browser ini, tidak ada yang dikirim ke server.</p>
+  </div>
 </header>
+<div class="headRule"><div></div></div>
 
 <main>
   <div>
     <section class="card">
-      <h2>1 · Jenis QR Code</h2>
+      <h2><span class="no">1</span> — Jenis QR Code</h2>
       <div class="tabs" id="typeTabs">
-        <button data-type="link" class="active">🔗 Link</button>
-        <button data-type="text">📝 Teks</button>
-        <button data-type="whatsapp">💬 WhatsApp</button>
-        <button data-type="phone">📱 Telepon</button>
-        <button data-type="maps">📍 Google Maps</button>
-        <button data-type="wifi">📶 WiFi</button>
-        <button data-type="email">✉️ Email</button>
-        <button data-type="social">🌐 Sosial Media</button>
+        <button data-type="link" class="active">Link</button>
+        <button data-type="text">Teks</button>
+        <button data-type="whatsapp">WhatsApp</button>
+        <button data-type="phone">Telepon</button>
+        <button data-type="maps">Google Maps</button>
+        <button data-type="wifi">WiFi</button>
+        <button data-type="email">Email</button>
+        <button data-type="social">Sosial Media</button>
       </div>
 
       <div id="field-link">
@@ -182,7 +266,7 @@
     </section>
 
     <section class="card">
-      <h2>2 · Desain QR</h2>
+      <h2><span class="no">2</span> — Desain QR</h2>
       <div class="row3">
         <div>
           <label>Bentuk body (modul)</label>
@@ -201,18 +285,18 @@
       <div class="row3">
         <div>
           <label for="inColor">Warna QR</label>
-          <input type="color" id="inColor" value="#1b1e3a">
+          <input type="color" id="inColor" value="#1c1a15">
         </div>
         <div>
           <label for="inColor2">Warna gradasi (kedua)</label>
-          <input type="color" id="inColor2" value="#6a3df0">
+          <input type="color" id="inColor2" value="#0e6e63">
         </div>
         <div>
           <label for="inBg">Warna latar</label>
           <input type="color" id="inBg" value="#ffffff">
         </div>
       </div>
-      <label class="check"><input type="checkbox" id="inGradient" checked> Pakai gradasi warna</label>
+      <label class="check"><input type="checkbox" id="inGradient"> Pakai gradasi warna</label>
       <p class="note">🎨 Bentuk yang kecil/berongga (titik kecil, donat, tanda tambah) terlihat unik tapi lebih sulit dipindai — selalu tes pindai pakai HP sebelum dipakai ya.</p>
       <p class="note warn hidden" id="contrastWarn">⚠️ Kontras warna QR dan latar terlalu rendah — QR mungkin sulit dipindai. Gelapkan warna QR atau terangkan latarnya ya.</p>
 
@@ -220,7 +304,7 @@
       <input type="file" id="inLogo" accept="image/*">
       <div style="display:flex;gap:8px;margin-top:8px">
         <button type="button" id="removeLogo" class="hidden">Hapus logo</button>
-        <button type="button" id="recropLogo" class="hidden">✂️ Atur ulang potongan</button>
+        <button type="button" id="recropLogo" class="hidden">Atur ulang potongan</button>
       </div>
       <div class="row">
         <div>
@@ -234,7 +318,7 @@
     </section>
 
     <section class="card">
-      <h2>3 · Bingkai &amp; Animasi</h2>
+      <h2><span class="no">3</span> — Bingkai &amp; Animasi</h2>
       <div class="row">
         <div>
           <label>Bingkai QR code</label>
@@ -242,7 +326,7 @@
         </div>
         <div>
           <label for="inFrameColor">Warna bingkai</label>
-          <input type="color" id="inFrameColor" value="#1b1e3a">
+          <input type="color" id="inFrameColor" value="#1c1a15">
         </div>
       </div>
       <div id="frameTextWrap" class="hidden">
@@ -256,7 +340,7 @@
     </section>
 
     <section class="card">
-      <h2>4 · Penyimpanan</h2>
+      <h2><span class="no">4</span> — Penyimpanan</h2>
       <p class="note" style="font-size:14px;margin-top:8px">🔒 Hasil generate <b>tidak disimpan di server</b> — data dan logo yang kamu masukkan tidak dikirim ke mana pun. Harap <b>unduh hasilmu sebelum halaman ditutup</b>, karena setelah itu hasil generate-nya tidak bisa diambil lagi dari kami.</p>
       <p class="note">Sebagai pengaman, draf pengaturanmu tersimpan otomatis <b>di browser ini saja</b> supaya refresh tidak menghilangkan pekerjaanmu — kecuali password WiFi, yang sengaja tidak kami simpan. Draf lokal ini tidak terkirim ke server dan bisa kamu hapus kapan saja.</p>
       <p class="note" id="draftStatus"></p>
@@ -295,26 +379,26 @@
 
     <h2 style="text-align:left;margin-top:18px">Save As</h2>
     <div class="btnGrid">
-      <button class="btn" id="btnPng">⬇️ PNG</button>
-      <button class="btn" id="btnJpg">⬇️ JPG</button>
-      <button class="btn secondary" id="btnSvg">⬇️ SVG</button>
-      <button class="btn secondary" id="btnEps">⬇️ EPS</button>
-      <button class="btn secondary" id="btnPdf">⬇️ PDF</button>
-      <button class="btn secondary hidden" id="btnGif">⬇️ GIF animasi</button>
-      <button class="btn secondary hidden" id="btnSvgAnim">⬇️ SVG animasi</button>
+      <button class="btn" id="btnPng">PNG</button>
+      <button class="btn" id="btnJpg">JPG</button>
+      <button class="btn secondary" id="btnSvg">SVG</button>
+      <button class="btn secondary" id="btnEps">EPS</button>
+      <button class="btn secondary" id="btnPdf">PDF</button>
+      <button class="btn secondary hidden" id="btnGif">GIF animasi</button>
+      <button class="btn secondary hidden" id="btnSvgAnim">SVG animasi</button>
     </div>
     <p class="note" id="dlStatus"></p>
     <p class="note" id="saveNote">💡 Logo di tengah memakai koreksi error level H. SVG/EPS/PDF mengikuti ukuran fisik (cm/inch + DPI) untuk cetak; EPS memakai warna solid tanpa logo. Bentuk hati/bintang tetap terbaca selama kontras cukup — selalu tes pindai sebelum dicetak ya.</p>
   </section>
   <div id="cropModal" class="modalOverlay hidden" role="dialog" aria-modal="true" aria-label="Potong gambar logo">
     <div class="modalCard">
-      <h3>✂️ Potong Gambar Logo</h3>
+      <h3>Potong Gambar Logo</h3>
       <p class="note" style="margin:0 0 10px">Geser gambarnya untuk memilih bagian yang dipakai, lalu atur zoom-nya. Bagian di luar bingkai akan dibuang, jadi gambar panjang tidak dipaksa jadi petak.</p>
       <canvas id="cropCanvas" width="320" height="320"></canvas>
       <div class="cropShapeRow">
-        <button type="button" id="cropSquare" class="active">⬜ Petak</button>
-        <button type="button" id="cropCircle">⚪ Bulat</button>
-        <button type="button" id="cropFit">🖼️ Utuh + kosong</button>
+        <button type="button" id="cropSquare" class="active">Petak</button>
+        <button type="button" id="cropCircle">Bulat</button>
+        <button type="button" id="cropFit">Utuh + kosong</button>
       </div>
       <div id="cropPadRow" class="hidden" style="margin:8px 0">
         <label style="text-align:left">Warna ruang kosong
