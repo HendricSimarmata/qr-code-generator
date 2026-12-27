@@ -7,7 +7,7 @@ Web app pembuat QR code persegi yang berjalan sepenuhnya di browser — hasil ge
 ## Fitur
 
 - **Jenis QR:** Link, Teks, WhatsApp, Telepon (pilihan bendera/kode negara), Google Maps, WiFi, Email, Sosial Media (pilih logo platform, isi username saja)
-- **Desain:** 22 bentuk body, 12 eye frame, dan 19 eye ball (kotak, membulat, titik, belah ketupat, hati, bintang, kilau, bunga, daun, tetes, tanda tambah, silang, segitiga, segi enam/delapan, donat, kapsul, garis, bantal, titik-titik, garis putus, dll) dengan contoh gambar di dropdown, warna + gradasi + latar, peringatan kontras, logo di tengah
+- **Desain:** 22 bentuk body, 12 eye frame, dan 19 eye ball (kotak, membulat, titik, belah ketupat, hati, bintang, kilau, bunga, daun, tetes, tanda tambah, silang, segitiga, segi enam/delapan, donat, kapsul, garis, bantal, titik-titik, garis putus, dll) dengan contoh gambar di dropdown, warna + gradasi + latar, peringatan kontras, logo di tengah (popup potong gambar: petak, bulat, atau utuh + ruang kosong transparan/putih/hitam, bisa digeser & zoom)
 - **Bingkai:** garis tepi, garis ganda, sudut saja, badge + teks
 - **Animasi:** gradasi bergerak, denyut halus, kilau menyapu — dengan contoh bergerak di dropdown
 - **Save As:** PNG, JPG, SVG, EPS, PDF dengan pengaturan ukuran (px/cm/mm/inch + DPI); mode animasi hanya GIF dan SVG animasi
