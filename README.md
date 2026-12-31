@@ -18,3 +18,19 @@ Web app pembuat QR code persegi yang berjalan sepenuhnya di browser — hasil ge
 Satu file `index.html` tanpa build step. Library via CDN: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) untuk QR, [gifenc](https://github.com/mattdesl/gifenc) untuk ekspor GIF, dan [Simple Icons](https://simpleicons.org) untuk logo platform sosial media.
 
 Dibuat oleh [Hendric Simarmata](https://github.com/HendricSimarmata).
+
+## Pengembangan
+
+Tidak ada build step: buka `index.html` di browser, atau jalankan smoke test-nya:
+
+```bash
+python3 tests/smoke_test.py
+```
+
+## Lisensi
+
+[MIT](LICENSE) — bebas dipakai, diubah, dan disebarluaskan.
+
+## Sponsor
+
+Sandcovery sponsors this repository. Sandbox compute for testing this project is provided by [Sandcovery](https://www.sandcovery.com).
