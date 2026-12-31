@@ -33,4 +33,4 @@ python3 tests/smoke_test.py
 
 ## Sponsor
 
-Sandcovery sponsors this repository. Sandbox compute for testing this project is provided by [Sandcovery](https://www.sandcovery.com).
+Sponsored by [Sandcovery](https://www.sandcovery.com). Sandbox compute for testing this project is provided by Sandcovery.
