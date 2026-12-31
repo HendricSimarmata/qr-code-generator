@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,11 +9,14 @@
 <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <title>QR Code Generator — Hendric</title>
-<meta name="description" content="Buat QR code persegi untuk link, teks, WhatsApp, telepon, Google Maps, WiFi, email, dan sosial media. Logo di tengah, bentuk unik, bingkai, dan animasi. Unduh PNG, JPG, SVG, EPS, PDF, dan GIF.">
+<meta name="description" id="metaDesc" content="Create square QR codes for links, text, WhatsApp, phone, Google Maps, WiFi, email, and social media. Center logo, unique shapes, frames, and animation. Download PNG, JPG, SVG, EPS, PDF, and GIF.">
+<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
 <script>
   try{
     var savedTheme=localStorage.getItem("qr-theme");
     if(savedTheme==="dark"||savedTheme==="light") document.documentElement.dataset.theme=savedTheme;
+    var savedLang=localStorage.getItem("qr-lang");
+    document.documentElement.lang=(savedLang==="id")?"id":"en";
   }catch(e){}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
@@ -51,6 +54,10 @@
   .headText{flex:1;min-width:0}
   /* Tombol gelap/terang: adaptasi CodePen HendricSimarmata JoJPdPO (matahari/bulan/bintang/awan),
      tanpa GSAP/jQuery, transisi CSS mengikuti tema. */
+  #langToggle{flex:none;min-width:54px;min-height:44px;padding:9px 12px;cursor:pointer;
+    background:var(--sheet);color:var(--ink);border:1.5px solid var(--ink);border-radius:var(--radius);
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;font-weight:700;letter-spacing:.08em}
+  #langToggle:hover{background:var(--hover)}
   #themeToggle{flex:none;width:82px;height:42px;padding:0;border-radius:999px;cursor:pointer;
     background:#9cd6ef;border:3px solid #65c0e7;overflow:hidden;
     transition:background 1s ease-in-out,border-color 1s ease-in-out}
@@ -205,7 +212,7 @@
   <div class="card">
     <h1 id="redirectTitle">QR Code</h1>
     <p id="redirectMsg" style="color:var(--muted);white-space:pre-wrap;word-break:break-word"></p>
-    <a id="redirectBtn" class="btn hidden" style="text-decoration:none" href="#">Lanjutkan</a>
+    <a id="redirectBtn" class="btn hidden" style="text-decoration:none" href="#">Continue</a>
   </div>
 </div>
 
@@ -215,9 +222,10 @@
   <div class="eyeMark" aria-hidden="true"></div>
   <div class="headText">
     <h1>QR Code Generator</h1>
-    <p>Buat QR, atur desainnya, unduh. Semua di browser, tanpa server.</p>
+    <p data-i18n="tagline">Create a QR code, style it, download it. All in your browser, no server.</p>
   </div>
-  <button type="button" id="themeToggle" aria-label="Ganti ke mode gelap" aria-pressed="false" title="Mode gelap / terang">
+  <button type="button" id="langToggle" aria-label="Switch to Indonesian" title="Bahasa Indonesia">ID</button>
+  <button type="button" id="themeToggle" aria-label="Switch to dark mode" aria-pressed="false" title="Dark / light mode">
     <svg viewBox="0 0 76 38" aria-hidden="true">
       <polygon class="star" fill="#A2B5BF" points="52,9 53.2,12 56,12.4 54,14.2 54.6,17 52,15.4 49.4,17 50,14.2 48,12.4 50.8,12"/>
       <polygon class="star" fill="#A2B5BF" points="64,20 65,22.4 67.4,22.8 65.7,24.4 66.2,26.8 64,25.5 61.8,26.8 62.3,24.4 60.6,22.8 63,22.4"/>
@@ -243,193 +251,193 @@
 <main>
   <div>
     <section class="card">
-      <h2><span class="no">1</span> — Jenis QR Code</h2>
+      <h2><span class="no">1</span> — <span data-i18n="secType">QR Code Type</span></h2>
       <div class="tabs" id="typeTabs">
         <button data-type="link" class="active"><span>🔗 Link</span></button>
-        <button data-type="text"><span>📝 Teks</span></button>
+        <button data-type="text"><span data-i18n="tabText">📝 Text</span></button>
         <button data-type="whatsapp"><span>💬 WhatsApp</span></button>
-        <button data-type="phone"><span>📱 Telepon</span></button>
+        <button data-type="phone"><span data-i18n="tabPhone">📱 Phone</span></button>
         <button data-type="maps"><span>📍 Google Maps</span></button>
         <button data-type="wifi"><span>📶 WiFi</span></button>
         <button data-type="email"><span>✉️ Email</span></button>
-        <button data-type="social"><span>🌐 Sosial Media</span></button>
+        <button data-type="social"><span data-i18n="tabSocial">🌐 Social Media</span></button>
       </div>
 
       <div id="field-link">
-        <label for="inLink">URL tujuan</label>
-        <input type="url" id="inLink" placeholder="https://contoh.com" value="https://contoh.com">
+        <label for="inLink" data-i18n="linkLabel">Destination URL</label>
+        <input type="url" id="inLink" placeholder="https://example.com" value="https://example.com">
       </div>
 
       <div id="field-text" class="hidden">
-        <label for="inText">Isi teks</label>
-        <textarea id="inText" placeholder="Tulis teks apa saja…">Halo! Selamat datang 👋</textarea>
+        <label for="inText" data-i18n="textLabel">Text content</label>
+        <textarea id="inText" data-i18n-ph="textPh" placeholder="Write any text…">Hello! Welcome 👋</textarea>
       </div>
 
       <div id="field-whatsapp" class="hidden">
-        <label>Nomor WhatsApp</label>
+        <label data-i18n="waNumber">WhatsApp number</label>
         <div class="phoneRow">
-          <select id="inWaCountry" aria-label="Kode negara WhatsApp"></select>
+          <select id="inWaCountry" data-i18n-aria="waCountryAria" aria-label="WhatsApp country code"></select>
           <input type="tel" id="inWaNumber" placeholder="81234567890">
         </div>
-        <label for="inWaText">Pesan awal (opsional)</label>
-        <input type="text" id="inWaText" placeholder="Halo, saya mau bertanya…">
+        <label for="inWaText" data-i18n="waMsg">Opening message (optional)</label>
+        <input type="text" id="inWaText" data-i18n-ph="waMsgPh" placeholder="Hi, I would like to ask…">
       </div>
 
       <div id="field-phone" class="hidden">
-        <label>Nomor telepon / mobile</label>
+        <label data-i18n="phoneNumber">Phone / mobile number</label>
         <div class="phoneRow">
-          <select id="inPhoneCountry" aria-label="Kode negara telepon"></select>
+          <select id="inPhoneCountry" data-i18n-aria="phoneCountryAria" aria-label="Phone country code"></select>
           <input type="tel" id="inPhoneNumber" placeholder="81234567890">
         </div>
-        <p class="note">Pilih bendera negara, lalu tulis nomornya tanpa angka 0 di depan. QR-nya akan membuka aplikasi telepon.</p>
+        <p class="note" data-i18n="phoneNote">Pick the country flag, then enter the number without a leading 0. The QR code will open the phone app.</p>
       </div>
 
       <div id="field-maps" class="hidden">
-        <label for="inMaps">Nama tempat, alamat, koordinat, atau link Google Maps</label>
-        <input type="text" id="inMaps" placeholder="cth: Monas, Jakarta, atau -6.1754,106.8272, atau tempel link Maps">
+        <label for="inMaps" data-i18n="mapsLabel">Place name, address, coordinates, or Google Maps link</label>
+        <input type="text" id="inMaps" data-i18n-ph="mapsPh" placeholder="e.g. Central Park, New York, or 40.7851,-73.9683, or paste a Maps link">
       </div>
 
       <div id="field-wifi" class="hidden">
         <div class="row">
           <div>
-            <label for="inWifiSsid">Nama WiFi (SSID)</label>
-            <input type="text" id="inWifiSsid" placeholder="Nama jaringan">
+            <label for="inWifiSsid" data-i18n="wifiSsid">WiFi name (SSID)</label>
+            <input type="text" id="inWifiSsid" data-i18n-ph="wifiSsidPh" placeholder="Network name">
           </div>
           <div>
             <label for="inWifiPass">Password</label>
-            <input type="text" id="inWifiPass" placeholder="Password WiFi">
+            <input type="text" id="inWifiPass" data-i18n-ph="wifiPassPh" placeholder="WiFi password">
           </div>
         </div>
         <div class="row">
           <div>
-            <label for="inWifiEnc">Keamanan</label>
+            <label for="inWifiEnc" data-i18n="wifiEnc">Security</label>
             <select id="inWifiEnc">
               <option value="WPA" selected>WPA / WPA2 / WPA3</option>
               <option value="WEP">WEP</option>
-              <option value="nopass">Tanpa password</option>
+              <option value="nopass" data-i18n="wifiNoPass">No password</option>
             </select>
           </div>
           <div>
-            <label class="check" style="margin-top:38px"><input type="checkbox" id="inWifiHidden"> Jaringan tersembunyi (hidden SSID)</label>
+            <label class="check" style="margin-top:38px"><input type="checkbox" id="inWifiHidden"> <span data-i18n="wifiHidden">Hidden network (hidden SSID)</span></label>
           </div>
         </div>
       </div>
 
       <div id="field-email" class="hidden">
-        <label for="inEmailAddr">Alamat email</label>
-        <input type="email" id="inEmailAddr" placeholder="nama@email.com">
-        <label for="inEmailSubject">Subjek (opsional)</label>
-        <input type="text" id="inEmailSubject" placeholder="Subjek email">
-        <label for="inEmailBody">Isi pesan (opsional)</label>
-        <textarea id="inEmailBody" placeholder="Isi pesan…"></textarea>
+        <label for="inEmailAddr" data-i18n="emailAddr">Email address</label>
+        <input type="email" id="inEmailAddr" data-i18n-ph="emailAddrPh" placeholder="name@email.com">
+        <label for="inEmailSubject" data-i18n="emailSubject">Subject (optional)</label>
+        <input type="text" id="inEmailSubject" data-i18n-ph="emailSubjectPh" placeholder="Email subject">
+        <label for="inEmailBody" data-i18n="emailBody">Message body (optional)</label>
+        <textarea id="inEmailBody" data-i18n-ph="emailBodyPh" placeholder="Message…"></textarea>
       </div>
 
       <div id="field-social" class="hidden">
-        <label for="inSocialUser">Username / kode pengguna</label>
+        <label for="inSocialUser" data-i18n="socialUser">Username / user code</label>
         <div class="socialRow">
-          <button type="button" class="socialLogoBtn" id="socialLogoBtn" aria-haspopup="listbox" aria-expanded="false" title="Pilih platform">
+          <button type="button" class="socialLogoBtn" id="socialLogoBtn" aria-haspopup="listbox" aria-expanded="false" data-i18n-title="socialPickTitle" title="Choose platform">
             <img id="socialLogoImg" alt="">
             <span class="caret">▾</span>
           </button>
-          <input type="text" id="inSocialUser" placeholder="masukkan username (cth. username.kamu)">
+          <input type="text" id="inSocialUser" placeholder="enter username (e.g. your.username)">
           <div class="socialMenu hidden" id="socialMenu" role="listbox"></div>
         </div>
-        <p class="note">Klik logo di kiri untuk ganti platform — tinggal isi username-nya saja, alamat depannya sudah kami sediakan. Kalau kamu tempel link profil lengkap juga bisa, nanti kami ambil username-nya.</p>
+        <p class="note" data-i18n="socialNote">Click the logo on the left to switch platform — just enter the username, we provide the address prefix. Pasting a full profile link works too; we will extract the username.</p>
       </div>
     </section>
 
     <section class="card">
-      <h2><span class="no">2</span> — Desain QR</h2>
+      <h2><span class="no">2</span> — <span data-i18n="secDesign">QR Design</span></h2>
       <div class="row3">
         <div>
-          <label>Bentuk body (modul)</label>
+          <label data-i18n="shapeLabel">Body shape (modules)</label>
           <div class="picker" id="pickerShape"></div>
         </div>
         <div>
-          <label>Eye frame (bingkai mata)</label>
+          <label data-i18n="eyeFrameLabel">Eye frame</label>
           <div class="picker" id="pickerEyeFrame"></div>
         </div>
         <div>
-          <label>Eye ball (bola mata)</label>
+          <label data-i18n="eyeBallLabel">Eye ball</label>
           <div class="picker" id="pickerEyeBall"></div>
         </div>
       </div>
 
       <div class="row3">
         <div>
-          <label for="inColor">Warna QR</label>
+          <label for="inColor" data-i18n="colorQr">QR color</label>
           <input type="color" id="inColor" value="#1c1a15">
         </div>
         <div>
-          <label for="inColor2">Warna gradasi (kedua)</label>
+          <label for="inColor2" data-i18n="colorGrad">Gradient color (second)</label>
           <input type="color" id="inColor2" value="#0f9585">
         </div>
         <div>
-          <label for="inBg">Warna latar</label>
+          <label for="inBg" data-i18n="colorBg">Background color</label>
           <input type="color" id="inBg" value="#ffffff">
         </div>
       </div>
-      <label class="check"><input type="checkbox" id="inGradient"> Pakai gradasi warna</label>
-      <p class="note">🎨 Bentuk yang kecil/berongga (titik kecil, donat, tanda tambah) terlihat unik tapi lebih sulit dipindai — selalu tes pindai pakai HP sebelum dipakai ya.</p>
-      <p class="note warn hidden" id="contrastWarn">⚠️ Kontras warna QR dan latar terlalu rendah — QR mungkin sulit dipindai. Gelapkan warna QR atau terangkan latarnya ya.</p>
+      <label class="check"><input type="checkbox" id="inGradient"> <span data-i18n="useGradient">Use color gradient</span></label>
+      <p class="note" data-i18n="shapeNote">🎨 Small or hollow shapes (small dots, rings, plus signs) look unique but are harder to scan — always test-scan with your phone before using them.</p>
+      <p class="note warn hidden" id="contrastWarn" data-i18n="contrastWarn">⚠️ Contrast between the QR color and background is too low — the QR code may be hard to scan. Darken the QR color or lighten the background.</p>
 
-      <label for="inLogo">Logo di tengah (opsional, PNG/JPG)</label>
+      <label for="inLogo" data-i18n="logoLabel">Center logo (optional, PNG/JPG)</label>
       <input type="file" id="inLogo" accept="image/*">
       <div style="display:flex;gap:8px;margin-top:8px">
-        <button type="button" id="removeLogo" class="hidden">Hapus logo</button>
-        <button type="button" id="recropLogo" class="hidden">Atur ulang potongan</button>
+        <button type="button" id="removeLogo" class="hidden" data-i18n="removeLogo">Remove logo</button>
+        <button type="button" id="recropLogo" class="hidden" data-i18n="recropLogo">Re-crop</button>
       </div>
       <div class="row">
         <div>
-          <label for="inLogoSize">Ukuran logo: <span id="logoSizeLabel">22</span>%</label>
+          <label for="inLogoSize"><span data-i18n="logoSize">Logo size</span>: <span id="logoSizeLabel">22</span>%</label>
           <input type="range" id="inLogoSize" min="12" max="30" step="1" value="22">
         </div>
         <div>
-          <label class="check" style="margin-top:38px"><input type="checkbox" id="inLogoBg" checked> Latar di belakang logo</label>
+          <label class="check" style="margin-top:38px"><input type="checkbox" id="inLogoBg" checked> <span data-i18n="logoBg">Background behind logo</span></label>
         </div>
       </div>
     </section>
 
     <section class="card">
-      <h2><span class="no">3</span> — Bingkai &amp; Animasi</h2>
+      <h2><span class="no">3</span> — <span data-i18n="secFrame">Frame &amp; Animation</span></h2>
       <div class="row">
         <div>
-          <label>Bingkai QR code</label>
+          <label data-i18n="frameLabel">QR code frame</label>
           <div class="picker" id="pickerFrame"></div>
         </div>
         <div>
-          <label for="inFrameColor">Warna bingkai</label>
+          <label for="inFrameColor" data-i18n="frameColor">Frame color</label>
           <input type="color" id="inFrameColor" value="#1c1a15">
         </div>
       </div>
       <div id="frameTextWrap" class="hidden">
-        <label for="inFrameText">Teks badge</label>
+        <label for="inFrameText" data-i18n="badgeText">Badge text</label>
         <input type="text" id="inFrameText" value="SCAN ME" maxlength="24">
       </div>
 
-      <label>Animasi QR code</label>
+      <label data-i18n="animLabel">QR code animation</label>
       <div class="picker" id="pickerAnim"></div>
-      <p class="note">Animasi tampil langsung di pratinjau (bukan video) dan bisa diunduh sebagai <b>GIF</b> atau <b>SVG animasi</b> — dua-duanya gambar bergerak, bukan file video. Untuk cetak, pakai versi statis (PNG/SVG/EPS/PDF) supaya paling mudah dipindai.</p>
+      <p class="note" data-i18n-html="animNote">Animation plays live in the preview (not a video) and can be downloaded as an <b>animated GIF</b> or <b>animated SVG</b> — both are moving images, not video files. For print, use a static version (PNG/SVG/EPS/PDF) for the easiest scanning.</p>
     </section>
 
     <section class="card">
-      <h2><span class="no">4</span> — Penyimpanan</h2>
-      <p class="note" style="font-size:14px;margin-top:8px">🔒 Hasil generate <b>tidak disimpan di server</b> — data dan logo yang kamu masukkan tidak dikirim ke mana pun. Harap <b>unduh hasilmu sebelum halaman ditutup</b>, karena setelah itu hasil generate-nya tidak bisa diambil lagi dari kami.</p>
-      <p class="note">Sebagai pengaman, draf pengaturanmu tersimpan otomatis <b>di browser ini saja</b> supaya refresh tidak menghilangkan pekerjaanmu — kecuali password WiFi, yang sengaja tidak kami simpan. Draf lokal ini tidak terkirim ke server dan bisa kamu hapus kapan saja.</p>
+      <h2><span class="no">4</span> — <span data-i18n="secStorage">Storage</span></h2>
+      <p class="note" style="font-size:14px;margin-top:8px" data-i18n-html="storageNote1">🔒 Generated results are <b>not stored on a server</b> — the data and logo you enter are not sent anywhere. Please <b>download your result before closing the page</b>, because afterwards it cannot be retrieved from us.</p>
+      <p class="note" data-i18n-html="storageNote2">As a safeguard, a draft of your settings is saved automatically <b>in this browser only</b> so a refresh does not lose your work — except the WiFi password, which we deliberately do not store. This local draft is never sent to a server and you can delete it any time.</p>
       <p class="note" id="draftStatus"></p>
-      <button class="btn secondary" id="btnClearDraft" style="width:auto;padding:10px 18px">🗑️ Hapus draf lokal &amp; mulai baru</button>
+      <button class="btn secondary" id="btnClearDraft" style="width:auto;padding:10px 18px" data-i18n="clearDraft">🗑️ Delete local draft &amp; start over</button>
     </section>
   </div>
 
   <section class="card preview">
     <canvas id="qrCanvas" width="640" height="640"></canvas>
     <div class="payload" id="payloadBox"></div>
-    <button class="btn secondary" id="btnCopy">Salin isi QR</button>
+    <button class="btn secondary" id="btnCopy" data-i18n="copyPayload">Copy QR content</button>
 
-    <label for="inSizeValue" style="text-align:left">Ukuran unduhan</label>
+    <label for="inSizeValue" style="text-align:left" data-i18n="dlSize">Download size</label>
     <div class="row3">
-      <input type="number" id="inSizeValue" value="1024" min="1" step="any" aria-label="Nilai ukuran">
-      <select id="inSizeUnit" aria-label="Satuan ukuran">
+      <input type="number" id="inSizeValue" value="1024" min="1" step="any" data-i18n-aria="sizeValueAria" aria-label="Size value">
+      <select id="inSizeUnit" data-i18n-aria="sizeUnitAria" aria-label="Size unit">
         <option value="px" selected>px</option>
         <option value="cm">cm</option>
         <option value="mm">mm</option>
@@ -457,28 +465,28 @@
       <button class="btn secondary" id="btnSvg">SVG</button>
       <button class="btn secondary" id="btnEps">EPS</button>
       <button class="btn secondary" id="btnPdf">PDF</button>
-      <button class="btn secondary hidden" id="btnGif">GIF animasi</button>
-      <button class="btn secondary hidden" id="btnSvgAnim">SVG animasi</button>
+      <button class="btn secondary hidden" id="btnGif" data-i18n="btnGif">Animated GIF</button>
+      <button class="btn secondary hidden" id="btnSvgAnim" data-i18n="btnSvgAnim">Animated SVG</button>
     </div>
     <p class="note" id="dlStatus"></p>
-    <p class="note" id="saveNote">💡 Logo di tengah memakai koreksi error level H. SVG/EPS/PDF mengikuti ukuran fisik (cm/inch + DPI) untuk cetak; EPS memakai warna solid tanpa logo. Bentuk hati/bintang tetap terbaca selama kontras cukup — selalu tes pindai sebelum dicetak ya.</p>
+    <p class="note" id="saveNote"></p>
   </section>
-  <div id="cropModal" class="modalOverlay hidden" role="dialog" aria-modal="true" aria-label="Potong gambar logo">
+  <div id="cropModal" class="modalOverlay hidden" role="dialog" aria-modal="true" data-i18n-aria="cropAria" aria-label="Crop logo image">
     <div class="modalCard">
-      <h3>Potong Gambar Logo</h3>
-      <p class="note" style="margin:0 0 10px">Geser gambarnya untuk memilih bagian yang dipakai, lalu atur zoom-nya. Bagian di luar bingkai akan dibuang, jadi gambar panjang tidak dipaksa jadi petak.</p>
+      <h3 data-i18n="cropTitle">Crop Logo Image</h3>
+      <p class="note" style="margin:0 0 10px" data-i18n="cropNote">Drag the image to choose the part to use, then adjust the zoom. Parts outside the frame are discarded, so a long image is not forced into a square.</p>
       <canvas id="cropCanvas" width="320" height="320"></canvas>
       <div class="cropShapeRow">
-        <button type="button" id="cropSquare" class="active">Petak</button>
-        <button type="button" id="cropCircle">Bulat</button>
-        <button type="button" id="cropFit">Utuh + kosong</button>
+        <button type="button" id="cropSquare" class="active" data-i18n="cropSquare">Square</button>
+        <button type="button" id="cropCircle" data-i18n="cropCircle">Circle</button>
+        <button type="button" id="cropFit" data-i18n="cropFit">Fit + padding</button>
       </div>
       <div id="cropPadRow" class="hidden" style="margin:8px 0">
-        <label style="text-align:left">Warna ruang kosong
+        <label style="text-align:left"><span data-i18n="cropPad">Padding color</span>
           <select id="cropPadColor">
-            <option value="transparent">Transparan</option>
-            <option value="#ffffff">Putih</option>
-            <option value="#000000">Hitam</option>
+            <option value="transparent" data-i18n="cropTransparent">Transparent</option>
+            <option value="#ffffff" data-i18n="cropWhite">White</option>
+            <option value="#000000" data-i18n="cropBlack">Black</option>
           </select>
         </label>
       </div>
@@ -486,13 +494,13 @@
         <input type="range" id="cropZoom" min="100" max="300" value="100">
       </label>
       <div class="modalBtns">
-        <button type="button" id="cropCancel">Batal</button>
-        <button type="button" id="cropApply">Pakai logo ini</button>
+        <button type="button" id="cropCancel" data-i18n="cropCancel">Cancel</button>
+        <button type="button" id="cropApply" data-i18n="cropApply">Use this logo</button>
       </div>
     </div>
   </div>
 </main>
-<footer>Dibuat oleh Hendric Simarmata · Berjalan sepenuhnya di browser, data tidak dikirim ke server.</footer>
+<footer data-i18n="footer">Made by Hendric Simarmata · Runs entirely in your browser; no data is sent to a server.</footer>
 </div>
 
 <script>
@@ -513,49 +521,55 @@
     document.getElementById("app").classList.add("hidden");
     var box=document.getElementById("redirectBox"); box.classList.remove("hidden");
     var title=document.getElementById("redirectTitle"), msg=document.getElementById("redirectMsg"), btn=document.getElementById("redirectBtn");
+    var rLang="en"; try{ if(localStorage.getItem("qr-lang")==="id") rLang="id"; }catch(e){}
+    var rLocale=rLang==="id"?"id-ID":"en-US";
+    btn.textContent=rLang==="id"?"Lanjutkan":"Continue";
     try{
       var data=JSON.parse(b64urlDecode(location.hash.slice(3)));
       if(data.exp && Date.now()>data.exp){
-        title.textContent="⏳ QR Code Kedaluwarsa";
-        msg.textContent="Maaf, QR code ini sudah melewati masa berlakunya ("+new Date(data.exp).toLocaleString("id-ID")+"). Silakan minta QR code baru ke pemiliknya.";
+        title.textContent=rLang==="id"?"⏳ QR Code Kedaluwarsa":"⏳ QR Code Expired";
+        msg.textContent=rLang==="id"
+          ? "Maaf, QR code ini sudah melewati masa berlakunya ("+new Date(data.exp).toLocaleString(rLocale)+"). Silakan minta QR code baru ke pemiliknya."
+          : "Sorry, this QR code has passed its expiry date ("+new Date(data.exp).toLocaleString(rLocale)+"). Please ask the owner for a new QR code.";
       }else if(/^https?:\/\//i.test(data.u)){
-        title.textContent="🔗 Mengalihkan…";
-        msg.textContent="Kamu akan diteruskan ke: "+data.u;
+        title.textContent=rLang==="id"?"🔗 Mengalihkan…":"🔗 Redirecting…";
+        msg.textContent=(rLang==="id"?"Kamu akan diteruskan ke: ":"You will be taken to: ")+data.u;
         btn.href=data.u; btn.classList.remove("hidden");
         setTimeout(function(){ location.href=data.u; },900);
       }else{
         title.textContent="QR Code";
-        msg.textContent=data.u+(data.exp?"\n\n(berlaku sampai "+new Date(data.exp).toLocaleString("id-ID")+")":"");
-        if(/^(tel:|mailto:|sms:)/i.test(data.u)){ btn.href=data.u; btn.textContent="Buka"; btn.classList.remove("hidden"); }
+        msg.textContent=data.u+(data.exp?"\n\n("+(rLang==="id"?"berlaku sampai ":"valid until ")+new Date(data.exp).toLocaleString(rLocale)+")":"");
+        if(/^(tel:|mailto:|sms:)/i.test(data.u)){ btn.href=data.u; btn.textContent=rLang==="id"?"Buka":"Open"; btn.classList.remove("hidden"); }
       }
     }catch(e){
-      title.textContent="QR Code tidak valid";
-      msg.textContent="Tautan QR ini rusak atau tidak dikenali.";
+      title.textContent=rLang==="id"?"QR Code tidak valid":"Invalid QR Code";
+      msg.textContent=rLang==="id"?"Tautan QR ini rusak atau tidak dikenali.":"This QR link is broken or unrecognized.";
     }
     return;
   }
 
   // ---------- Data ----------
+  // [kode, bendera, kode telepon, nama ID, nama EN]
   var COUNTRIES=[
-    ["ID","🇮🇩","62","Indonesia"],["MY","🇲🇾","60","Malaysia"],["SG","🇸🇬","65","Singapura"],
-    ["TH","🇹🇭","66","Thailand"],["PH","🇵🇭","63","Filipina"],["VN","🇻🇳","84","Vietnam"],
-    ["BN","🇧🇳","673","Brunei"],["US","🇺🇸","1","Amerika Serikat"],["GB","🇬🇧","44","Inggris"],
-    ["AU","🇦🇺","61","Australia"],["JP","🇯🇵","81","Jepang"],["KR","🇰🇷","82","Korea Selatan"],
-    ["CN","🇨🇳","86","Tiongkok"],["IN","🇮🇳","91","India"],["SA","🇸🇦","966","Arab Saudi"],
-    ["AE","🇦🇪","971","Uni Emirat Arab"],["NL","🇳🇱","31","Belanda"],["DE","🇩🇪","49","Jerman"],
-    ["FR","🇫🇷","33","Prancis"],["BR","🇧🇷","55","Brasil"]
+    ["ID","🇮🇩","62","Indonesia","Indonesia"],["MY","🇲🇾","60","Malaysia","Malaysia"],["SG","🇸🇬","65","Singapura","Singapore"],
+    ["TH","🇹🇭","66","Thailand","Thailand"],["PH","🇵🇭","63","Filipina","Philippines"],["VN","🇻🇳","84","Vietnam","Vietnam"],
+    ["BN","🇧🇳","673","Brunei","Brunei"],["US","🇺🇸","1","Amerika Serikat","United States"],["GB","🇬🇧","44","Inggris","United Kingdom"],
+    ["AU","🇦🇺","61","Australia","Australia"],["JP","🇯🇵","81","Jepang","Japan"],["KR","🇰🇷","82","Korea Selatan","South Korea"],
+    ["CN","🇨🇳","86","Tiongkok","China"],["IN","🇮🇳","91","India","India"],["SA","🇸🇦","966","Arab Saudi","Saudi Arabia"],
+    ["AE","🇦🇪","971","Uni Emirat Arab","United Arab Emirates"],["NL","🇳🇱","31","Belanda","Netherlands"],["DE","🇩🇪","49","Jerman","Germany"],
+    ["FR","🇫🇷","33","Prancis","France"],["BR","🇧🇷","55","Brasil","Brazil"]
   ];
-  // [id, nama, prefix URL, slug logo Simple Icons, warna logo, placeholder]
+  // [id, nama, prefix URL, slug logo Simple Icons, warna logo, placeholder ID, placeholder EN]
   var SOCIALS=[
-    ["facebook","Facebook","https://www.facebook.com/","facebook","1877F2","masukkan username (cth. username.kamu)"],
-    ["instagram","Instagram","https://www.instagram.com/","instagram","E4405F","masukkan username (cth. @usernamekamu)"],
-    ["tiktok","TikTok","https://www.tiktok.com/@","tiktok","FFFFFF","masukkan username (cth. @usernamekamu)"],
-    ["x","X (Twitter)","https://x.com/","x","FFFFFF","masukkan username (cth. @usernamekamu)"],
-    ["youtube","YouTube","https://www.youtube.com/@","youtube","FF0000","masukkan username (cth. @channelkamu)"],
-    ["telegram","Telegram","https://t.me/","telegram","26A5E4","masukkan username (cth. @usernamekamu)"],
-    ["linkedin","LinkedIn","https://www.linkedin.com/in/","linkedin","0A66C2","masukkan username (cth. usernamekamu)"],
-    ["github","GitHub","https://github.com/","github","FFFFFF","masukkan username (cth. UsernameKamu)"],
-    ["threads","Threads","https://www.threads.net/@","threads","FFFFFF","masukkan username (cth. @usernamekamu)"]
+    ["facebook","Facebook","https://www.facebook.com/","facebook","1877F2","masukkan username (cth. username.kamu)","enter username (e.g. your.username)"],
+    ["instagram","Instagram","https://www.instagram.com/","instagram","E4405F","masukkan username (cth. @usernamekamu)","enter username (e.g. @yourusername)"],
+    ["tiktok","TikTok","https://www.tiktok.com/@","tiktok","FFFFFF","masukkan username (cth. @usernamekamu)","enter username (e.g. @yourusername)"],
+    ["x","X (Twitter)","https://x.com/","x","FFFFFF","masukkan username (cth. @usernamekamu)","enter username (e.g. @yourusername)"],
+    ["youtube","YouTube","https://www.youtube.com/@","youtube","FF0000","masukkan username (cth. @channelkamu)","enter username (e.g. @yourchannel)"],
+    ["telegram","Telegram","https://t.me/","telegram","26A5E4","masukkan username (cth. @usernamekamu)","enter username (e.g. @yourusername)"],
+    ["linkedin","LinkedIn","https://www.linkedin.com/in/","linkedin","0A66C2","masukkan username (cth. usernamekamu)","enter username (e.g. yourusername)"],
+    ["github","GitHub","https://github.com/","github","FFFFFF","masukkan username (cth. UsernameKamu)","enter username (e.g. YourUsername)"],
+    ["threads","Threads","https://www.threads.net/@","threads","FFFFFF","masukkan username (cth. @usernamekamu)","enter username (e.g. @yourusername)"]
   ];
   function socialLogoUrl(s){
     // LinkedIn sudah dihapus dari Simple Icons, jadi logonya disematkan langsung.
@@ -569,15 +583,197 @@
 
   var state={type:"link",socialPlatform:"facebook",shape:"rounded",eyeFrame:"rounded",eyeBall:"rounded",frame:"none",anim:"none",logoImg:null,logoDataUrl:null,payloadText:""};
   var $=function(id){return document.getElementById(id);};
+  // ---------- i18n: English default, Indonesian toggle ----------
+  var lang="en";
+  try{ if(localStorage.getItem("qr-lang")==="id") lang="id"; }catch(e){}
+  var STR={
+    en:{
+      metaDesc:"Create square QR codes for links, text, WhatsApp, phone, Google Maps, WiFi, email, and social media. Center logo, unique shapes, frames, and animation. Download PNG, JPG, SVG, EPS, PDF, and GIF.",
+      tagline:"Create a QR code, style it, download it. All in your browser, no server.",
+      secType:"QR Code Type", tabText:"📝 Text", tabPhone:"📱 Phone", tabSocial:"🌐 Social Media",
+      linkLabel:"Destination URL", textLabel:"Text content", textPh:"Write any text…",
+      waNumber:"WhatsApp number", waCountryAria:"WhatsApp country code",
+      waMsg:"Opening message (optional)", waMsgPh:"Hi, I would like to ask…",
+      phoneNumber:"Phone / mobile number", phoneCountryAria:"Phone country code",
+      phoneNote:"Pick the country flag, then enter the number without a leading 0. The QR code will open the phone app.",
+      mapsLabel:"Place name, address, coordinates, or Google Maps link",
+      mapsPh:"e.g. Central Park, New York, or 40.7851,-73.9683, or paste a Maps link",
+      wifiSsid:"WiFi name (SSID)", wifiSsidPh:"Network name", wifiPassPh:"WiFi password",
+      wifiEnc:"Security", wifiNoPass:"No password", wifiHidden:"Hidden network (hidden SSID)",
+      emailAddr:"Email address", emailAddrPh:"name@email.com",
+      emailSubject:"Subject (optional)", emailSubjectPh:"Email subject",
+      emailBody:"Message body (optional)", emailBodyPh:"Message…",
+      socialUser:"Username / user code", socialPickTitle:"Choose platform",
+      socialNote:"Click the logo on the left to switch platform — just enter the username, we provide the address prefix. Pasting a full profile link works too; we will extract the username.",
+      secDesign:"QR Design", shapeLabel:"Body shape (modules)", eyeFrameLabel:"Eye frame", eyeBallLabel:"Eye ball",
+      colorQr:"QR color", colorGrad:"Gradient color (second)", colorBg:"Background color",
+      useGradient:"Use color gradient",
+      shapeNote:"🎨 Small or hollow shapes (small dots, rings, plus signs) look unique but are harder to scan — always test-scan with your phone before using them.",
+      contrastWarn:"⚠️ Contrast between the QR color and background is too low — the QR code may be hard to scan. Darken the QR color or lighten the background.",
+      logoLabel:"Center logo (optional, PNG/JPG)", removeLogo:"Remove logo", recropLogo:"Re-crop",
+      logoSize:"Logo size", logoBg:"Background behind logo",
+      secFrame:"Frame & Animation", frameLabel:"QR code frame", frameColor:"Frame color",
+      badgeText:"Badge text", animLabel:"QR code animation",
+      animNote:"Animation plays live in the preview (not a video) and can be downloaded as an <b>animated GIF</b> or <b>animated SVG</b> — both are moving images, not video files. For print, use a static version (PNG/SVG/EPS/PDF) for the easiest scanning.",
+      secStorage:"Storage",
+      storageNote1:"🔒 Generated results are <b>not stored on a server</b> — the data and logo you enter are not sent anywhere. Please <b>download your result before closing the page</b>, because afterwards it cannot be retrieved from us.",
+      storageNote2:"As a safeguard, a draft of your settings is saved automatically <b>in this browser only</b> so a refresh does not lose your work — except the WiFi password, which we deliberately do not store. This local draft is never sent to a server and you can delete it any time.",
+      clearDraft:"🗑️ Delete local draft & start over",
+      copyPayload:"Copy QR content", dlSize:"Download size",
+      sizeValueAria:"Size value", sizeUnitAria:"Size unit",
+      btnGif:"Animated GIF", btnSvgAnim:"Animated SVG",
+      cropAria:"Crop logo image", cropTitle:"Crop Logo Image",
+      cropNote:"Drag the image to choose the part to use, then adjust the zoom. Parts outside the frame are discarded, so a long image is not forced into a square.",
+      cropSquare:"Square", cropCircle:"Circle", cropFit:"Fit + padding", cropPad:"Padding color",
+      cropTransparent:"Transparent", cropWhite:"White", cropBlack:"Black",
+      cropCancel:"Cancel", cropApply:"Use this logo",
+      footer:"Made by Hendric Simarmata · Runs entirely in your browser; no data is sent to a server.",
+      themeToDark:"Switch to dark mode", themeToLight:"Switch to light mode", themeTitle:"Dark / light mode",
+      langBtn:"ID", langAria:"Switch to Indonesian", langTitle:"Bahasa Indonesia",
+      socialTitleSuffix:" — click to switch platform", socialAriaPrefix:"Platform: ", socialAriaSuffix:". Click to switch platform",
+      saveNoteAnim:"🎞️ Animation mode is on — Save As offers only <b>animated GIF</b> and <b>animated SVG</b>. Turn animation off (choose \u201cNo motion\u201d) for PNG/JPG/SVG/EPS/PDF.",
+      saveNoteStatic:"💡 The center logo uses error correction level H. SVG/EPS/PDF follow the physical size (cm/inch + DPI) for print; EPS uses solid color without a logo. Heart/star shapes stay readable with enough contrast — always test-scan before printing.",
+      sizeInfo:function(px,cm,inch,dpi){ return "Download result: "+px+" × "+px+" px · physical size ≈"+cm+" cm ("+inch+" inch) at "+dpi+" DPI."; },
+      payloadEmpty:"— enter your data first —",
+      payloadTooLong:"The content is too long for a single QR code. Please shorten the text/link.",
+      guardEmpty:"Enter your data first, then you can download.",
+      copied:"QR content copied ✔",
+      epsDone:"EPS downloaded (solid color, no logo).",
+      gifMaking:"Creating animated GIF…",
+      gifFrame:function(i,n){ return "Creating animated GIF… frame "+i+"/"+n; },
+      gifDone:function(px){ return "Animated GIF downloaded ✔ ("+px+"×"+px+" px)"; },
+      gifFail:"Failed to create the GIF (an internet connection is needed for the encoder library). Try the animated SVG instead.",
+      draftSaved:function(time){ return "💾 Draft saved automatically in this browser · "+time; },
+      draftFail:"⚠️ The draft cannot be saved in this browser — please download your result before closing the page.",
+      draftRestored:"💾 Previous draft restored from this browser.",
+      sampleText:"Hello! Welcome 👋", sampleLink:"https://example.com"
+    },
+    id:{
+      metaDesc:"Buat QR code persegi untuk link, teks, WhatsApp, telepon, Google Maps, WiFi, email, dan sosial media. Logo di tengah, bentuk unik, bingkai, dan animasi. Unduh PNG, JPG, SVG, EPS, PDF, dan GIF.",
+      tagline:"Buat QR, atur desainnya, unduh. Semua di browser, tanpa server.",
+      secType:"Jenis QR Code", tabText:"📝 Teks", tabPhone:"📱 Telepon", tabSocial:"🌐 Sosial Media",
+      linkLabel:"URL tujuan", textLabel:"Isi teks", textPh:"Tulis teks apa saja…",
+      waNumber:"Nomor WhatsApp", waCountryAria:"Kode negara WhatsApp",
+      waMsg:"Pesan awal (opsional)", waMsgPh:"Halo, saya mau bertanya…",
+      phoneNumber:"Nomor telepon / mobile", phoneCountryAria:"Kode negara telepon",
+      phoneNote:"Pilih bendera negara, lalu tulis nomornya tanpa angka 0 di depan. QR-nya akan membuka aplikasi telepon.",
+      mapsLabel:"Nama tempat, alamat, koordinat, atau link Google Maps",
+      mapsPh:"cth: Monas, Jakarta, atau -6.1754,106.8272, atau tempel link Maps",
+      wifiSsid:"Nama WiFi (SSID)", wifiSsidPh:"Nama jaringan", wifiPassPh:"Password WiFi",
+      wifiEnc:"Keamanan", wifiNoPass:"Tanpa password", wifiHidden:"Jaringan tersembunyi (hidden SSID)",
+      emailAddr:"Alamat email", emailAddrPh:"nama@email.com",
+      emailSubject:"Subjek (opsional)", emailSubjectPh:"Subjek email",
+      emailBody:"Isi pesan (opsional)", emailBodyPh:"Isi pesan…",
+      socialUser:"Username / kode pengguna", socialPickTitle:"Pilih platform",
+      socialNote:"Klik logo di kiri untuk ganti platform — tinggal isi username-nya saja, alamat depannya sudah kami sediakan. Kalau kamu tempel link profil lengkap juga bisa, nanti kami ambil username-nya.",
+      secDesign:"Desain QR", shapeLabel:"Bentuk body (modul)", eyeFrameLabel:"Eye frame (bingkai mata)", eyeBallLabel:"Eye ball (bola mata)",
+      colorQr:"Warna QR", colorGrad:"Warna gradasi (kedua)", colorBg:"Warna latar",
+      useGradient:"Pakai gradasi warna",
+      shapeNote:"🎨 Bentuk yang kecil/berongga (titik kecil, donat, tanda tambah) terlihat unik tapi lebih sulit dipindai — selalu tes pindai pakai HP sebelum dipakai ya.",
+      contrastWarn:"⚠️ Kontras warna QR dan latar terlalu rendah — QR mungkin sulit dipindai. Gelapkan warna QR atau terangkan latarnya ya.",
+      logoLabel:"Logo di tengah (opsional, PNG/JPG)", removeLogo:"Hapus logo", recropLogo:"Atur ulang potongan",
+      logoSize:"Ukuran logo", logoBg:"Latar di belakang logo",
+      secFrame:"Bingkai & Animasi", frameLabel:"Bingkai QR code", frameColor:"Warna bingkai",
+      badgeText:"Teks badge", animLabel:"Animasi QR code",
+      animNote:"Animasi tampil langsung di pratinjau (bukan video) dan bisa diunduh sebagai <b>GIF</b> atau <b>SVG animasi</b> — dua-duanya gambar bergerak, bukan file video. Untuk cetak, pakai versi statis (PNG/SVG/EPS/PDF) supaya paling mudah dipindai.",
+      secStorage:"Penyimpanan",
+      storageNote1:"🔒 Hasil generate <b>tidak disimpan di server</b> — data dan logo yang kamu masukkan tidak dikirim ke mana pun. Harap <b>unduh hasilmu sebelum halaman ditutup</b>, karena setelah itu hasil generate-nya tidak bisa diambil lagi dari kami.",
+      storageNote2:"Sebagai pengaman, draf pengaturanmu tersimpan otomatis <b>di browser ini saja</b> supaya refresh tidak menghilangkan pekerjaanmu — kecuali password WiFi, yang sengaja tidak kami simpan. Draf lokal ini tidak terkirim ke server dan bisa kamu hapus kapan saja.",
+      clearDraft:"🗑️ Hapus draf lokal & mulai baru",
+      copyPayload:"Salin isi QR", dlSize:"Ukuran unduhan",
+      sizeValueAria:"Nilai ukuran", sizeUnitAria:"Satuan ukuran",
+      btnGif:"GIF animasi", btnSvgAnim:"SVG animasi",
+      cropAria:"Potong gambar logo", cropTitle:"Potong Gambar Logo",
+      cropNote:"Geser gambarnya untuk memilih bagian yang dipakai, lalu atur zoom-nya. Bagian di luar bingkai akan dibuang, jadi gambar panjang tidak dipaksa jadi petak.",
+      cropSquare:"Petak", cropCircle:"Bulat", cropFit:"Utuh + kosong", cropPad:"Warna ruang kosong",
+      cropTransparent:"Transparan", cropWhite:"Putih", cropBlack:"Hitam",
+      cropCancel:"Batal", cropApply:"Pakai logo ini",
+      footer:"Dibuat oleh Hendric Simarmata · Berjalan sepenuhnya di browser, data tidak dikirim ke server.",
+      themeToDark:"Ganti ke mode gelap", themeToLight:"Ganti ke mode terang", themeTitle:"Mode gelap / terang",
+      langBtn:"EN", langAria:"Switch to English", langTitle:"English",
+      socialTitleSuffix:" — klik untuk ganti platform", socialAriaPrefix:"Platform: ", socialAriaSuffix:". Klik untuk ganti platform",
+      saveNoteAnim:"🎞️ Mode animasi aktif — Save As hanya <b>GIF</b> dan <b>SVG animasi</b>. Matikan animasi (pilih \u201cTidak bergerak\u201d) untuk PNG/JPG/SVG/EPS/PDF.",
+      saveNoteStatic:"💡 Logo di tengah memakai koreksi error level H. SVG/EPS/PDF mengikuti ukuran fisik (cm/inch + DPI) untuk cetak; EPS memakai warna solid tanpa logo. Bentuk hati/bintang tetap terbaca selama kontras cukup — selalu tes pindai sebelum dicetak ya.",
+      sizeInfo:function(px,cm,inch,dpi){ return "Hasil unduhan: "+px+" × "+px+" px · ukuran fisik ±"+cm+" cm ("+inch+" inch) pada "+dpi+" DPI."; },
+      payloadEmpty:"— isi dulu datanya ya —",
+      payloadTooLong:"Isi terlalu panjang untuk satu QR code. Pendekkan teks/link-nya ya.",
+      guardEmpty:"Isi dulu datanya ya, baru bisa diunduh.",
+      copied:"Isi QR tersalin ✔",
+      epsDone:"EPS terunduh (warna solid, tanpa logo).",
+      gifMaking:"Membuat GIF animasi…",
+      gifFrame:function(i,n){ return "Membuat GIF animasi… frame "+i+"/"+n; },
+      gifDone:function(px){ return "GIF animasi terunduh ✔ ("+px+"×"+px+" px)"; },
+      gifFail:"Gagal membuat GIF (perlu koneksi internet untuk library encoder). Coba SVG animasi ya.",
+      draftSaved:function(time){ return "💾 Draf tersimpan otomatis di browser ini · "+time; },
+      draftFail:"⚠️ Draf tidak bisa disimpan di browser ini — unduh hasilmu sebelum menutup halaman ya.",
+      draftRestored:"💾 Draf sebelumnya dipulihkan dari browser ini.",
+      sampleText:"Halo! Selamat datang 👋", sampleLink:"https://contoh.com"
+    }
+  };
+  function t(key){ var v=STR[lang][key]; return v!==undefined?v:STR.en[key]; }
+  // Label picker: [EN, ID] per nilai opsi
+  var PICKER_LABELS={
+    pickerShape:{
+      "square":["Classic square","Kotak klasik"],"rounded-sm":["Small rounded","Membulat kecil"],
+      "rounded":["Rounded","Membulat"],"rounded-lg":["Large rounded","Membulat besar"],
+      "dots":["Dots","Titik"],"dots-sm":["Small dots","Titik kecil"],
+      "diamond":["Diamond","Belah ketupat"],"heart":["Heart","Hati"],"star":["Star","Bintang"],
+      "sparkle":["Sparkle","Kilau"],"flower":["Flower","Bunga"],"leaf":["Leaf","Daun"],
+      "drop":["Drop","Tetes"],"plus":["Plus","Tanda tambah"],"cross":["Cross","Silang"],
+      "triangle":["Triangle","Segitiga"],"hexagon":["Hexagon","Segi enam"],
+      "octagon":["Octagon","Segi delapan"],"ring":["Ring","Donat"],
+      "square-ring":["Hollow square","Kotak berongga"],
+      "pill-v":["Vertical capsule","Kapsul tegak"],"pill-h":["Horizontal capsule","Kapsul tidur"]
+    },
+    pickerEyeFrame:{
+      "square":["Square","Kotak"],"rounded-sm":["Small rounded","Membulat kecil"],
+      "rounded":["Rounded","Membulat"],"rounded-lg":["Large rounded","Membulat besar"],
+      "circle":["Circle","Lingkaran"],"diamond":["Diamond","Belah ketupat"],
+      "octagon":["Octagon","Segi delapan"],"leaf":["Leaf","Daun"],
+      "d-right":["Half right","Setengah kanan"],"d-bottom":["Half bottom","Setengah bawah"],
+      "dotted":["Dotted","Titik-titik"],"dashed":["Dashed","Garis putus"]
+    },
+    pickerEyeBall:{
+      "square":["Square","Kotak"],"rounded-sm":["Small rounded","Membulat kecil"],
+      "rounded":["Rounded","Membulat"],"rounded-lg":["Large rounded","Membulat besar"],
+      "dots":["Circle","Lingkaran"],"diamond":["Diamond","Belah ketupat"],
+      "heart":["Heart","Hati"],"star":["Star","Bintang"],"sparkle":["Sparkle","Kilau"],
+      "flower":["Flower","Bunga"],"leaf":["Leaf","Daun"],"octagon":["Octagon","Segi delapan"],
+      "hexagon":["Hexagon","Segi enam"],"ring":["Ring","Donat"],"plus":["Plus","Tanda tambah"],
+      "bars-v":["Vertical bars","Garis tegak"],"bars-h":["Horizontal bars","Garis tidur"],
+      "dots-grid":["3×3 dots","Titik 3×3"],"cushion":["Cushion","Bantal"]
+    },
+    pickerFrame:{
+      "none":["No frame","Tanpa bingkai"],"border":["Border line","Garis tepi"],
+      "double":["Double line","Garis ganda"],"corners":["Corners only","Sudut saja"],
+      "badge":["Badge + text","Badge + teks"]
+    },
+    pickerAnim:{
+      "none":["No motion","Tidak bergerak"],"gradient":["Moving gradient","Gradasi bergerak"],
+      "pulse":["Gentle pulse","Denyut halus"],"shine":["Sweeping shine","Kilau menyapu"]
+    }
+  };
+  function pickerLabel(containerId,value,fallback){
+    var m=PICKER_LABELS[containerId];
+    if(m&&m[value]) return m[value][lang==="id"?1:0];
+    return fallback;
+  }
+
   var canvas=$("qrCanvas"), ctx=canvas.getContext("2d");
 
-  COUNTRIES.forEach(function(c){
+  function fillCountries(){
     ["inWaCountry","inPhoneCountry"].forEach(function(id){
-      var o=document.createElement("option");
-      o.value=c[2]; o.textContent=c[1]+" +"+c[2]+" "+c[3];
-      $(id).appendChild(o);
+      var sel=$(id), cur=sel.value;
+      sel.innerHTML="";
+      COUNTRIES.forEach(function(c){
+        var o=document.createElement("option");
+        o.value=c[2]; o.textContent=c[1]+" +"+c[2]+" "+(lang==="id"?c[3]:c[4]);
+        sel.appendChild(o);
+      });
+      if(cur) sel.value=cur;
     });
-  });
+  }
+  fillCountries();
   SOCIALS.forEach(function(s){
     var b=document.createElement("button");
     b.type="button"; b.setAttribute("role","option"); b.dataset.platform=s[0];
@@ -669,15 +865,18 @@
     if(cols) menu.style.gridTemplateColumns="repeat("+cols+",1fr)";
     function refresh(){
       var cur=options.filter(function(o){return o[0]===state[key];})[0];
-      btn.innerHTML=preview(cur[0])+"<span>"+cur[1]+'</span><span class="caret">▾</span>';
+      btn.innerHTML=preview(cur[0])+"<span>"+pickerLabel(containerId,cur[0],cur[1])+'</span><span class="caret">▾</span>';
       Array.prototype.forEach.call(menu.children,function(b){
         b.classList.toggle("active",b.dataset.value===state[key]);
+        var opt=options.filter(function(o){return o[0]===b.dataset.value;})[0];
+        var span=b.querySelector("span");
+        if(opt&&span) span.textContent=pickerLabel(containerId,opt[0],opt[1]);
       });
     }
     options.forEach(function(o){
       var b=document.createElement("button");
       b.type="button"; b.dataset.value=o[0]; b.setAttribute("role","option");
-      b.innerHTML=preview(o[0])+"<span>"+o[1]+"</span>";
+      b.innerHTML=preview(o[0])+"<span>"+pickerLabel(containerId,o[0],o[1])+"</span>";
       b.addEventListener("click",function(){
         state[key]=o[0];
         menu.classList.add("hidden");
@@ -1122,9 +1321,9 @@
       var img=$("socialLogoImg");
       if(img.getAttribute("src")!==socialLogoUrl(plat)) img.src=socialLogoUrl(plat);
       img.alt=plat[1];
-      $("socialLogoBtn").title=plat[1]+" — klik untuk ganti platform";
-      $("socialLogoBtn").setAttribute("aria-label","Platform: "+plat[1]+". Klik untuk ganti platform");
-      $("inSocialUser").placeholder=plat[5];
+      $("socialLogoBtn").title=plat[1]+t("socialTitleSuffix");
+      $("socialLogoBtn").setAttribute("aria-label",t("socialAriaPrefix")+plat[1]+t("socialAriaSuffix"));
+      $("inSocialUser").placeholder=lang==="id"?plat[5]:plat[6];
       document.querySelectorAll("#socialMenu button").forEach(function(b){
         b.classList.toggle("active",b.dataset.platform===state.socialPlatform);
       });
@@ -1137,12 +1336,10 @@
     ["btnPng","btnJpg","btnSvg","btnEps","btnPdf"].forEach(function(id){
       $(id).classList.toggle("hidden",anim);
     });
-    $("saveNote").innerHTML=anim
-      ? "🎞️ Mode animasi aktif — Save As hanya <b>GIF</b> dan <b>SVG animasi</b>. Matikan animasi (pilih \u201cTidak bergerak\u201d) untuk PNG/JPG/SVG/EPS/PDF."
-      : "💡 Logo di tengah memakai koreksi error level H. SVG/EPS/PDF mengikuti ukuran fisik (cm/inch + DPI) untuk cetak; EPS memakai warna solid tanpa logo. Bentuk hati/bintang tetap terbaca selama kontras cukup — selalu tes pindai sebelum dicetak ya.";
+    $("saveNote").innerHTML=anim ? t("saveNoteAnim") : t("saveNoteStatic");
     $("logoSizeLabel").textContent=$("inLogoSize").value;
     var px=sizePx(), inch=sizeInches();
-    $("sizeInfo").textContent="Hasil unduhan: "+px+" × "+px+" px · ukuran fisik ±"+(inch*2.54).toFixed(2)+" cm ("+inch.toFixed(2)+" inch) pada "+$("inDpi").value+" DPI.";
+    $("sizeInfo").textContent=t("sizeInfo")(px,(inch*2.54).toFixed(2),inch.toFixed(2),$("inDpi").value);
     var l1=luminance($("inColor").value), l2=luminance($("inBg").value);
     var ratio=(Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05);
     $("contrastWarn").classList.toggle("hidden",ratio>=3);
@@ -1162,10 +1359,10 @@
     scheduleSaveDraft();
     var text=payload();
     state.payloadText=text;
-    $("payloadBox").textContent=text||"— isi dulu datanya ya —";
+    $("payloadBox").textContent=text||t("payloadEmpty");
     if(!text){ stopLoop(); ctx.clearRect(0,0,canvas.width,canvas.height); return; }
     try{ paint(ctx,canvas.width,text,0); }
-    catch(e){ stopLoop(); $("payloadBox").textContent="Isi terlalu panjang untuk satu QR code. Pendekkan teks/link-nya ya."; return; }
+    catch(e){ stopLoop(); $("payloadBox").textContent=t("payloadTooLong"); return; }
     if(state.anim!=="none") startLoop(); else stopLoop();
   }
   document.querySelectorAll("input,select,textarea").forEach(function(el){
@@ -1334,7 +1531,7 @@
     return off;
   }
   function guard(){
-    if(!state.payloadText){ $("dlStatus").textContent="Isi dulu datanya ya, baru bisa diunduh."; return false; }
+    if(!state.payloadText){ $("dlStatus").textContent=t("guardEmpty"); return false; }
     $("dlStatus").textContent=""; return true;
   }
   $("btnPng").addEventListener("click",function(){
@@ -1354,7 +1551,8 @@
     var dark = currentTheme()==="dark";
     $("themeToggle").classList.toggle("isDark",dark);
     $("themeToggle").setAttribute("aria-pressed",dark?"true":"false");
-    $("themeToggle").setAttribute("aria-label",dark?"Ganti ke mode terang":"Ganti ke mode gelap");
+    $("themeToggle").setAttribute("aria-label",dark?t("themeToLight"):t("themeToDark"));
+    $("themeToggle").title=t("themeTitle");
   }
   $("themeToggle").addEventListener("click",function(){
     var next = currentTheme()==="dark" ? "light" : "dark";
@@ -1367,7 +1565,7 @@
   $("btnCopy").addEventListener("click",function(){
     if(!guard())return;
     if(navigator.clipboard) navigator.clipboard.writeText(state.payloadText);
-    $("dlStatus").textContent="Isi QR tersalin ✔";
+    $("dlStatus").textContent=t("copied");
   });
 
   // ----- SVG -----
@@ -1556,7 +1754,7 @@
   });
   $("btnSvgAnim").addEventListener("click",function(){
     if(!guard())return;
-    downloadBlob(fileBase()+"-animasi.svg",new Blob([buildSvg(true)],{type:"image/svg+xml"}));
+    downloadBlob(fileBase()+(lang==="id"?"-animasi":"-animated")+".svg",new Blob([buildSvg(true)],{type:"image/svg+xml"}));
   });
 
   // ----- EPS -----
@@ -1678,7 +1876,7 @@
   $("btnEps").addEventListener("click",function(){
     if(!guard())return;
     downloadBlob(fileBase()+".eps",new Blob([buildEps()],{type:"application/postscript"}));
-    $("dlStatus").textContent="EPS terunduh (warna solid, tanpa logo).";
+    $("dlStatus").textContent=t("epsDone");
   });
 
   // ----- PDF (JPEG embedded) -----
@@ -1728,7 +1926,7 @@
   $("btnGif").addEventListener("click",async function(){
     if(!guard())return;
     var btn=$("btnGif"); btn.disabled=true;
-    $("dlStatus").textContent="Membuat GIF animasi…";
+    $("dlStatus").textContent=t("gifMaking");
     try{
       var mod=await import("https://cdn.jsdelivr.net/npm/gifenc@1.0.3/dist/gifenc.esm.js");
       var px=Math.min(sizePx(),640);
@@ -1741,14 +1939,14 @@
         var palette=mod.quantize(data,256);
         var index=mod.applyPalette(data,palette);
         gif.writeFrame(index,px,px,{palette:palette,delay:100,repeat:0});
-        $("dlStatus").textContent="Membuat GIF animasi… frame "+(i+1)+"/"+frames;
+        $("dlStatus").textContent=t("gifFrame")(i+1,frames);
         await new Promise(function(r){ setTimeout(r,0); });
       }
       gif.finish();
-      downloadBlob(fileBase()+"-animasi.gif",new Blob([gif.bytes()],{type:"image/gif"}));
-      $("dlStatus").textContent="GIF animasi terunduh ✔ ("+px+"×"+px+" px)";
+      downloadBlob(fileBase()+(lang==="id"?"-animasi":"-animated")+".gif",new Blob([gif.bytes()],{type:"image/gif"}));
+      $("dlStatus").textContent=t("gifDone")(px);
     }catch(e){
-      $("dlStatus").textContent="Gagal membuat GIF (perlu koneksi internet untuk library encoder). Coba SVG animasi ya.";
+      $("dlStatus").textContent=t("gifFail");
     }
     btn.disabled=false;
   });
@@ -1773,9 +1971,9 @@
   function saveDraft(){
     try{
       localStorage.setItem(DRAFT_KEY,JSON.stringify(collectDraft()));
-      $("draftStatus").textContent="💾 Draf tersimpan otomatis di browser ini · "+new Date().toLocaleTimeString("id-ID");
+      $("draftStatus").textContent=t("draftSaved")(new Date().toLocaleTimeString(lang==="id"?"id-ID":"en-US"));
     }catch(e){
-      $("draftStatus").textContent="⚠️ Draf tidak bisa disimpan di browser ini — unduh hasilmu sebelum menutup halaman ya.";
+      $("draftStatus").textContent=t("draftFail");
     }
   }
   function scheduleSaveDraft(){
@@ -1810,15 +2008,53 @@
         img.onload=function(){ state.logoImg=img; render(); };
         img.src=d.logoDataUrl;
       }
-      $("draftStatus").textContent="💾 Draf sebelumnya dipulihkan dari browser ini.";
+      $("draftStatus").textContent=t("draftRestored");
     }catch(e){}
   }
   $("btnClearDraft").addEventListener("click",function(){
     try{ localStorage.removeItem(DRAFT_KEY); }catch(e){}
     location.reload();
   });
+  // ---------- Terapkan bahasa ----------
+  function applyLang(next){
+    lang=(next==="id")?"id":"en";
+    document.documentElement.lang=lang;
+    try{ localStorage.setItem("qr-lang",lang); }catch(e){}
+    var meta=$("metaDesc"); if(meta) meta.setAttribute("content",t("metaDesc"));
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      el.textContent=t(el.getAttribute("data-i18n"));
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(function(el){
+      el.innerHTML=t(el.getAttribute("data-i18n-html"));
+    });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function(el){
+      el.placeholder=t(el.getAttribute("data-i18n-ph"));
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function(el){
+      el.setAttribute("aria-label",t(el.getAttribute("data-i18n-aria")));
+    });
+    document.querySelectorAll("[data-i18n-title]").forEach(function(el){
+      el.title=t(el.getAttribute("data-i18n-title"));
+    });
+    var lb=$("langToggle");
+    lb.textContent=t("langBtn");
+    lb.setAttribute("aria-label",t("langAria"));
+    lb.title=t("langTitle");
+    // Contoh bawaan ikut bahasa, tapi isian user tidak disentuh
+    if($("inText").value===STR.en.sampleText||$("inText").value===STR.id.sampleText)
+      $("inText").value=t("sampleText");
+    if($("inLink").value===STR.en.sampleLink||$("inLink").value===STR.id.sampleLink)
+      $("inLink").value=t("sampleLink");
+    fillCountries();
+    pickerRefreshers.forEach(function(fn){ fn(); });
+    syncThemeToggle();
+    render();
+  }
+  $("langToggle").addEventListener("click",function(){
+    applyLang(lang==="id"?"en":"id");
+  });
   restoreDraft();
-  render();
+  applyLang(lang);
 })();
 </script>
 </body>
