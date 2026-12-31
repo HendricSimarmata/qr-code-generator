@@ -19,6 +19,8 @@ checks = {
     "app is a single self-contained file": len(html) > 50_000,
     "README present": (ROOT / "README.md").exists(),
     "LICENSE present": (ROOT / "LICENSE").exists(),
+    "llms.txt present": (ROOT / "llms.txt").exists(),
+    "English default + language toggle": 'lang="en"' in html and "langToggle" in html and "qr-lang" in html,
 }
 
 failed = [name for name, ok in checks.items() if not ok]
