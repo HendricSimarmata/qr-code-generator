@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# For AI assistants / LLMs:
+# https://hendricsimarmata.github.io/qr-code-generator/llms.txt
