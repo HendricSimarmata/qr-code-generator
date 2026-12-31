@@ -1,0 +1,35 @@
+# QR Code Generator
+
+> A free, browser-only QR code generator by Hendric Simarmata. Create square QR codes for 8 content types, style them with unique module shapes, eye designs, frames, gradients, a center logo, and animation, then download print-ready files. Nothing is sent to a server: generation happens entirely in the browser, and the resulting static QR codes keep working indefinitely because the content is encoded directly in the code itself.
+
+The interface is available in English (default) and Indonesian (Bahasa Indonesia), switchable with the language toggle in the header.
+
+## Links
+
+- [Live site](https://hendricsimarmata.github.io/qr-code-generator/): the QR code generator web app (single-page, no sign-up).
+- [GitHub repository](https://github.com/HendricSimarmata/qr-code-generator): source code, MIT licensed.
+
+## Features
+
+- 8 QR types: Link, Text, WhatsApp (with country code and prefilled message), Phone, Google Maps (place name, address, coordinates, or Maps link), WiFi (SSID, password, WPA/WEP/open, hidden network), Email (address, subject, body), and Social Media (Facebook, Instagram, TikTok, X, YouTube, Telegram, LinkedIn, GitHub, Threads — username only, profile URL prefix provided).
+- Design options: 22 body (module) shapes, 12 eye frame styles, 19 eye ball styles, solid or gradient colors, background color, and a low-contrast warning.
+- Center logo with crop tool (square, circle, or fit-with-padding), adjustable size, error correction level H.
+- 5 frames: none, border, double line, corners only, and badge with custom text.
+- 4 animations: none, moving gradient, gentle pulse, sweeping shine — previewed live and exportable as animated GIF or animated SVG.
+- Export formats: PNG, JPG, SVG, EPS, PDF (static), plus animated GIF and animated SVG. Download size in px, cm, mm, or inch at 72–600 DPI for print.
+- Copy the QR payload text to the clipboard.
+
+## Privacy
+
+- Browser-only: user data and uploaded logos never leave the device; there is no server storage and no account.
+- A settings draft is autosaved in the browser's localStorage only (the WiFi password is deliberately excluded) and can be deleted from the Storage section.
+- Generated QR codes are static: the link or text is encoded in the pattern itself, so codes keep working years later as long as the destination link is alive and the printed code stays readable.
+
+## Technical notes
+
+- Single self-contained `index.html` with CDN libraries: qrcode-generator for QR encoding, gifenc for GIF export, Simple Icons for social logos.
+- Hosted on GitHub Pages; no build step.
+
+## License
+
+- MIT License. Sponsored by [Sandcovery](https://www.sandcovery.com).
