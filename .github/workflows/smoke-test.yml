@@ -7,11 +7,8 @@ on:
 
 jobs:
   smoke:
-    # Switch this line to `runs-on: sandcovery/2x4` once the Sandcovery
-    # open-source Pro claim is approved and the GitHub account is linked
-    # in the Sandcovery dashboard (CI tab). Until then GitHub-hosted
-    # runners keep the check green.
-    runs-on: ubuntu-latest
+    # CI runs on Sandcovery sandboxes (open-source Pro sponsorship).
+    runs-on: sandcovery/2x4
     steps:
       - uses: actions/checkout@v4
       - name: Run smoke test
